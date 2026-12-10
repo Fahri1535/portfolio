@@ -1,5 +1,6 @@
 import { education as e, projects } from '../data/content.js';
 import { sectionHead } from './ui.js';
+import { arcsRightBg } from './decor.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -41,11 +42,14 @@ export function educationSection() {
   ];
   const work = projects.map((p) => ({ title: p.title, meta: p.subtitle, tag: `${p.no} · ${typeOf(p)}` }));
   return `
-  <section id="pendidikan" class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
+  <section id="pendidikan" class="relative isolate overflow-hidden">
+    ${arcsRightBg()}
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Pendidikan', 'Latar belakang akademik')}
     <div class="grid gap-12 md:grid-cols-2 md:gap-10">
       ${column('Pendidikan', edu)}
       ${column('Jejak proyek', work)}
+    </div>
     </div>
   </section>`;
 }

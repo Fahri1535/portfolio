@@ -1,5 +1,6 @@
 import { profile } from '../data/content.js';
 import { sectionHead, icons } from './ui.js';
+import { ringsBg } from './decor.js';
 
 const mini = (label, value, copy) => `
   <div class="flex items-center justify-between gap-3 rounded-2xl border border-line bg-bg/50 px-4 py-3">
@@ -12,7 +13,9 @@ const mini = (label, value, copy) => `
 
 export function contact() {
   return `
-  <section id="kontak" class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
+  <section id="kontak" class="relative isolate overflow-hidden">
+    ${ringsBg()}
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Kontak', 'Terbuka untuk magang dan posisi entry-level')}
     <div class="rounded-3xl border border-line bg-surface/60 p-6 sm:p-10" data-reveal>
       <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">Kirim email ke</p>
@@ -27,6 +30,7 @@ export function contact() {
         <a href="${profile.github}" target="_blank" rel="noopener" class="btn btn-ghost">${icons.github} GitHub</a>
         <span class="ml-auto text-sm text-muted">${profile.city}</span>
       </div>
+    </div>
     </div>
   </section>`;
 }

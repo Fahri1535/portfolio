@@ -1,5 +1,6 @@
 import { projects } from '../data/content.js';
 import { sectionHead, icons } from './ui.js';
+import { arcsBg } from './decor.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -9,7 +10,7 @@ const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
 
 function slides(p, fit) {
   const imgs = p.images && p.images.length ? p.images : [p.image];
-  const track = imgs.map((src, i) => `<div class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.remove()" /></div>`).join('');
+  const track = imgs.map((src, i) => `<div data-i="${i}" class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.parentElement.remove()" /></div>`).join('');
   const dots = imgs.length > 1 ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
   return { n: imgs.length, track, dots };
 }
@@ -84,7 +85,9 @@ export function projectsSection() {
   const android = projects.filter((p) => typeOf(p) === 'android');
   const web = projects.filter((p) => typeOf(p) === 'web');
   return `
-  <section id="proyek" class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
+  <section id="proyek" class="relative isolate overflow-hidden">
+    ${arcsBg()}
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Proyek', 'Proyek yang pernah saya bangun')}
     <div class="grid grid-cols-3 gap-3 sm:gap-6" data-reveal>
       ${folder('all', 'Semua proyek', projects, true)}${folder('android', 'Aplikasi Android', android)}${folder('web', 'Aplikasi web', web)}
@@ -95,32 +98,75 @@ export function projectsSection() {
     </div>
     <div id="project-list" data-rail class="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4" data-reveal>${projects.map(card).join('')}</div>
     <dialog id="project-modal" data-lenis-prevent class="project-modal"></dialog>
+    </div>
   </section>`;
 }
 
 function initSlider(root) {
-  const n = +root.dataset.slider;
-  if (n < 2) return () => {};
   const track = root.querySelector('[data-track]');
-  const dots = root.querySelectorAll('[data-dot]');
-  let i = 0, timer, x0 = null;
-  const go = (k) => {
-    i = (k + n) % n;
-    track.style.transform = `translateX(-${i * 100}%)`;
-    dots.forEach((d, j) => { d.classList.toggle('w-6', j === i); d.classList.toggle('bg-accent', j === i); d.classList.toggle('w-1.5', j !== i); d.classList.toggle('bg-fg/25', j !== i); });
+  const dots = [...root.querySelectorAll('[data-dot]')];
+  if (!track || track.children.length < 2) return () => {};
+  let timer, x0 = null, busy = false;
+  const count = () => track.children.length;
+  const paint = (el) => {
+    const cur = +el.dataset.i;
+    const have = [...track.children].map((c) => +c.dataset.i);
+    dots.forEach((d) => {
+      const k = +d.dataset.dot, on = k === cur;
+      d.hidden = !have.includes(k);
+      d.classList.toggle('w-6', on); d.classList.toggle('bg-accent', on);
+      d.classList.toggle('w-1.5', !on); d.classList.toggle('bg-fg/25', !on);
+    });
   };
-  const play = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 4000); };
-  dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.dot); play(); }));
+  // Loop tanpa putus: slide yang sudah lewat dipindah ke ujung lain, jadi tidak pernah "mundur" ke awal
+  const move = (dir) => {
+    if (busy || count() < 2) return;
+    busy = true;
+    if (dir > 0) {
+      paint(track.children[1]);
+      track.style.transition = '';
+      track.style.transform = 'translateX(-100%)';
+      setTimeout(() => {
+        track.style.transition = 'none';
+        track.appendChild(track.firstElementChild);
+        track.style.transform = 'translateX(0)';
+        void track.offsetWidth;
+        track.style.transition = '';
+        busy = false;
+      }, 520);
+    } else {
+      paint(track.lastElementChild);
+      track.style.transition = 'none';
+      track.prepend(track.lastElementChild);
+      track.style.transform = 'translateX(-100%)';
+      void track.offsetWidth;
+      track.style.transition = '';
+      track.style.transform = 'translateX(0)';
+      setTimeout(() => { busy = false; }, 520);
+    }
+  };
+  const goTo = (k) => {
+    const target = [...track.children].find((c) => +c.dataset.i === k);
+    if (!target || target === track.firstElementChild) return;
+    track.style.transition = 'none';
+    while (track.children[1] !== target) track.appendChild(track.children[1]);
+    void track.offsetWidth;
+    track.style.transition = '';
+    move(1);
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(() => move(1), 4000); };
+  dots.forEach((d) => d.addEventListener('click', () => { goTo(+d.dataset.dot); play(); }));
   track.addEventListener('pointerdown', (e) => { x0 = e.clientX; clearInterval(timer); });
   const up = (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 30) go(i + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 30) move(dx < 0 ? 1 : -1);
     play();
   };
   window.addEventListener('pointerup', up);
   root.addEventListener('mouseenter', () => clearInterval(timer));
   root.addEventListener('mouseleave', play);
+  paint(track.firstElementChild);
   play();
   return () => { clearInterval(timer); window.removeEventListener('pointerup', up); };
 }

@@ -1,5 +1,6 @@
 import { skills, levels } from '../data/content.js';
 import { sectionHead } from './ui.js';
+import { wavesBg } from './decor.js';
 
 const dots = (lv) => {
   const n = levels.indexOf(lv) + 1;
@@ -16,9 +17,12 @@ export function skillsSection() {
       </ul>
     </div>`).join('');
   return `
-  <section id="skill" class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
+  <section id="skill" class="relative isolate overflow-hidden">
+    ${wavesBg()}
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Skill', 'Teknologi yang saya pakai')}
     <div class="grid gap-5 md:grid-cols-6" data-stagger>${groups}</div>
     <p class="mt-5 font-mono text-xs text-muted" data-reveal>Level: ${levels.join(' / ')}</p>
+    </div>
   </section>`;
 }
