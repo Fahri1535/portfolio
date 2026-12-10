@@ -5,35 +5,43 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
 
-function phone(p) {
+function slides(p, fit) {
   const imgs = p.images && p.images.length ? p.images : [p.image];
-  const multi = imgs.length > 1;
-  const slides = imgs.map((src, i) => `<div class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none object-cover object-top" onerror="this.remove()" /></div>`).join('');
-  const dots = multi ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
+  const track = imgs.map((src, i) => `<div class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.remove()" /></div>`).join('');
+  const dots = imgs.length > 1 ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
+  return { n: imgs.length, track, dots };
+}
+
+function phone(p) {
+  const s = slides(p, 'object-cover object-top');
   return `
-  <div data-slider="${imgs.length}" class="mx-auto w-44 sm:w-48">
+  <div data-slider="${s.n}" class="mx-auto w-44 sm:w-48">
     <div class="rounded-[2rem] border-[5px] border-fg/15 bg-bg p-1 shadow-2xl shadow-black/30">
       <div class="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-surface">
         <div class="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-full bg-fg/15"></div>
         <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-lg font-semibold text-muted/40">${p.title}</div>
-        <div data-track class="absolute inset-0 flex touch-pan-y transition-transform duration-500 ease-out">${slides}</div>
+        <div data-track class="absolute inset-0 flex touch-pan-y transition-transform duration-500 ease-out">${s.track}</div>
       </div>
     </div>
-    ${dots}
+    ${s.dots}
   </div>`;
 }
 
 function browser(p) {
+  const s = slides(p, 'object-cover object-top');
   return `
-  <div class="mx-auto w-full max-w-md overflow-hidden rounded-xl border border-line bg-bg shadow-2xl shadow-black/30">
-    <div class="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
-      <span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span>
-      <span class="ml-3 flex-1 truncate rounded-md bg-bg px-3 py-0.5 font-mono text-[10px] text-muted">${p.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
+  <div data-slider="${s.n}" class="mx-auto w-full max-w-md">
+    <div class="overflow-hidden rounded-xl border border-line bg-bg shadow-2xl shadow-black/30">
+      <div class="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span>
+        <span class="ml-3 flex-1 truncate rounded-md bg-bg px-3 py-0.5 font-mono text-[10px] text-muted">${p.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
+      </div>
+      <div class="relative aspect-[16/10] overflow-hidden bg-surface">
+        <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-xl font-semibold text-muted/40">${p.title}</div>
+        <div data-track class="absolute inset-0 flex touch-pan-y transition-transform duration-500 ease-out">${s.track}</div>
+      </div>
     </div>
-    <div class="relative aspect-[16/10] bg-surface">
-      <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-xl font-semibold text-muted/40">${p.title}</div>
-      <img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" onerror="this.remove()" />
-    </div>
+    ${s.dots}
   </div>`;
 }
 
