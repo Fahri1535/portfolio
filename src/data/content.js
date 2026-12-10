@@ -1,0 +1,124 @@
+// Semua isi web ada di file ini. Ubah teks, link, dan proyek di sini saja.
+const B = import.meta.env.BASE_URL;
+
+export const profile = {
+  name: 'Mohamad Fahri Akbar',
+  role: 'Android & Web Developer',
+  tagline: 'Mahasiswa Teknik Informatika semester 7 yang membangun aplikasi Android native dan web multi-peran, lengkap dengan deployment Docker.',
+  summary: [
+    'Mahasiswa S1 Teknik Informatika Universitas Pamulang semester 7 dengan pengalaman membangun aplikasi Android native (Java, Firebase) dan aplikasi web (Laravel).',
+    'Terbiasa mengerjakan sistem multi-peran seperti pasien, dokter, petugas, dan admin, serta men-deploy aplikasi web dengan Docker. Mencari kesempatan magang atau posisi entry-level di bidang pengembangan perangkat lunak.',
+  ],
+  email: 'mfahriakbar15@gmail.com',
+  phone: '089604067142',
+  city: 'Depok, Jawa Barat',
+  github: 'https://github.com/Fahri1535',
+  linkedin: 'https://www.linkedin.com/in/mohamad-fahri-4a7503455/',
+  cvFile: `${B}CV-Mohamad-Fahri-Akbar.pdf`,
+  photo: `${B}images/foto-profil.jpg`,
+};
+
+export const stats = [
+  { value: 2, label: 'Aplikasi Android native' },
+  { value: 2, label: 'Aplikasi web multi-peran' },
+  { value: 5, label: 'Peran pengguna terbanyak dalam satu aplikasi' },
+];
+
+export const projects = [
+  {
+    no: 'A-001',
+    title: 'Giliranku',
+    subtitle: 'Aplikasi antrian poliklinik & IGD (Android)',
+    stack: ['Java', 'XML', 'Firebase'],
+    points: [
+      '5 peran pengguna: pasien, petugas, dokter, perawat, dan admin.',
+      'Tiket antrian, jadwal dokter, rujukan, rawat inap, serta modul IGD dengan triase dan pengelolaan bed.',
+    ],
+    image: `${B}images/giliranku.jpg`,
+    github: '',
+    demo: '',
+  },
+  {
+    no: 'A-002',
+    title: 'TaskSquad',
+    subtitle: 'Manajemen tugas kelompok (Android)',
+    stack: ['Java', 'Firebase', 'WorkManager'],
+    points: [
+      'Grup dengan kode undangan, penugasan, deadline, dan 3 status tugas.',
+      'Bukti progres lewat kamera, reminder yang tetap jalan setelah reboot, dan sinkronisasi real-time.',
+    ],
+    image: `${B}images/tasksquad.jpg`,
+    github: 'https://github.com/Fahri1535/TaskSquad-App',
+    demo: '',
+  },
+  {
+    no: 'A-003',
+    title: 'Klinik',
+    subtitle: 'Sistem informasi klinik (Web)',
+    stack: ['Laravel 12', 'PostgreSQL', 'Docker'],
+    points: [
+      'RBAC dengan Spatie Permission untuk 3 peran: admin, dokter, pasien.',
+      'Docker multi-stage (Vite, PHP-FPM, Nginx), di-deploy ke Render dengan database PostgreSQL.',
+    ],
+    image: `${B}images/klinik.jpg`,
+    github: 'https://github.com/Fahri1535/klinik',
+    demo: '',
+  },
+  {
+    no: 'A-004',
+    title: 'Absensi QR Code',
+    subtitle: 'Sistem presensi karyawan (Web)',
+    stack: ['Laravel 12', 'MySQL', 'Docker'],
+    points: [
+      '3 peran: karyawan, operator, dan HRD, dengan presensi lewat scan QR Code.',
+      'Laporan bisa diekspor ke Excel, pengajuan izin dengan persetujuan HRD, dan pengaturan jadwal kerja.',
+    ],
+    image: `${B}images/absensi-qr.jpg`,
+    github: 'https://github.com/Fahri1535/Absensi-QR-Code',
+    demo: '',
+  },
+];
+
+// level: Basic, Intermediate, Upper Intermediate, Advanced
+export const levels = ['Basic', 'Intermediate', 'Upper Intermediate', 'Advanced'];
+export const skills = [
+  { group: 'Android', items: [
+    { name: 'Java', level: 'Intermediate' },
+    { name: 'XML', level: 'Intermediate' },
+    { name: 'Firebase Auth & Firestore', level: 'Intermediate' },
+    { name: 'WorkManager', level: 'Intermediate' },
+    { name: 'Glide', level: 'Intermediate' },
+  ]},
+  { group: 'Web', items: [
+    { name: 'Laravel 12', level: 'Intermediate' },
+    { name: 'PHP', level: 'Intermediate' },
+    { name: 'RBAC (Spatie Permission)', level: 'Intermediate' },
+    { name: 'Tailwind CSS & Vite', level: 'Basic' },
+    { name: 'Spring Boot', level: 'Basic' },
+    { name: 'JSP/Servlet', level: 'Basic' },
+  ]},
+  { group: 'Database', items: [
+    { name: 'MySQL', level: 'Intermediate' },
+    { name: 'PostgreSQL', level: 'Intermediate' },
+    { name: 'Cloud Firestore', level: 'Intermediate' },
+  ]},
+  { group: 'Tools & Deployment', items: [
+    { name: 'Git/GitHub', level: 'Intermediate' },
+    { name: 'Android Studio', level: 'Intermediate' },
+    { name: 'Docker', level: 'Intermediate' },
+    { name: 'Render', level: 'Basic' },
+  ]},
+  { group: 'Dokumentasi', items: [
+    { name: 'Use Case & ERD (draw.io)', level: 'Intermediate' },
+    { name: 'Laporan akademik', level: 'Intermediate' },
+  ]},
+];
+
+export const education = {
+  school: 'Universitas Pamulang',
+  major: 'S1 Teknik Informatika',
+  status: 'Semester 7',
+  gpa: '', // contoh: '3,72/4,00' (kosongkan bila tidak ingin ditampilkan)
+  course: 'Mobile Programming (proyek akhir: TaskSquad)',
+  thesis: 'Sistem seleksi penerima beasiswa PIP/KIP dengan metode SAW dan WASPAS (dalam pengerjaan).',
+};

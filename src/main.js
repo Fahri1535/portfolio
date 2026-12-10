@@ -1,0 +1,50 @@
+import './style.css';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { navbar, initNavbar } from './components/navbar.js';
+import { hero } from './components/hero.js';
+import { about } from './components/about.js';
+import { projectsSection, initProjects } from './components/projects.js';
+import { marquee } from './components/marquee.js';
+import { skillsSection } from './components/skills.js';
+import { educationSection, initTimeline } from './components/education.js';
+import { contact, initContact } from './components/contact.js';
+import { footer } from './components/footer.js';
+import { transitionBand } from './components/transition.js';
+
+import { initTheme } from './animations/theme.js';
+import { initSmoothScroll } from './animations/smoothScroll.js';
+import { initHeroIntro } from './animations/heroIntro.js';
+import { initScrollReveal } from './animations/scrollReveal.js';
+import { initCardHover } from './animations/cardHover.js';
+import { initCursor } from './animations/cursor.js';
+import { initSectionTransitions } from './animations/sectionTransition.js';
+
+// Setiap refresh / buka ulang selalu mulai dari atas (gerbang "klik untuk masuk"), bukan di posisi scroll terakhir
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+gsap.registerPlugin(ScrollTrigger);
+
+document.getElementById('app').innerHTML =
+  navbar() + `<main>${hero()}${marquee()}${about()}${transitionBand('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${educationSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '03')}${contact()}</main>` + footer();
+
+initTheme();
+initNavbar();
+initContact();
+initProjects();
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) {
+  document.querySelector('[data-gate]')?.remove();
+} else {
+  const lenis = initSmoothScroll();
+  initHeroIntro(lenis);
+  initScrollReveal();
+  initSectionTransitions();
+  if (window.matchMedia('(hover: hover)').matches) { initCardHover(); initCursor(); }
+}
+initTimeline(reduce);
