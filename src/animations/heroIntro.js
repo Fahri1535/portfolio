@@ -25,6 +25,7 @@ export function initHeroIntro(lenis) {
   const open = () => {
     if (opened) return;
     opened = true;
+    gsap.killTweensOf(q('[data-gate-hint]')); // hentikan animasi muncul supaya tidak melawan animasi memudar
     gate.style.pointerEvents = 'none';
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
