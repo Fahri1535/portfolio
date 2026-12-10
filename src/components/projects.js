@@ -10,7 +10,7 @@ const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
 
 function slides(p, fit) {
   const imgs = p.images && p.images.length ? p.images : [p.image];
-  const track = imgs.map((src, i) => `<div data-i="${i}" class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.parentElement.remove()" /></div>`).join('');
+  const track = imgs.map((src, i) => `<div data-i="${i}" class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.parentElement.remove()" /></div>`).join('');
   const dots = imgs.length > 1 ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
   return { n: imgs.length, track, dots };
 }
@@ -50,7 +50,7 @@ function browser(p) {
 
 function folder(key, label, list, on) {
   const n = Math.min(list.length, 3);
-  const papers = list.slice(0, 3).map((p, i) => `<img src="${imgsOf(p)[0]}" alt="" loading="lazy" class="folder-paper" style="--x:${(i - (n - 1) / 2) * 26}px;--r:${(i - (n - 1) / 2) * 7}deg" onerror="this.style.visibility='hidden'" />`).join('');
+  const papers = list.slice(0, 3).map((p, i) => `<img src="${imgsOf(p)[0]}" alt="" loading="eager" decoding="async" class="folder-paper" style="--x:${(i - (n - 1) / 2) * 26}px;--r:${(i - (n - 1) / 2) * 7}deg" onerror="this.style.visibility='hidden'" />`).join('');
   return `
   <button type="button" data-filter="${key}" aria-pressed="${on}" class="folder ${on ? 'is-active' : ''}">
     <span class="folder-back"></span>${papers}
