@@ -9,6 +9,8 @@ export function initHeroIntro(lenis) {
   gsap.set('[data-line]', { yPercent: 110 });
   gsap.set(['[data-hero]', '[data-ticket]'], { opacity: 0 });
   gsap.set('[data-hero-photo]', { scale: 1.25, transformOrigin: '50% 40%' });
+  // Navbar disembunyikan selama gerbang, baru turun halus saat daun membuka
+  gsap.set('header', { yPercent: -100, opacity: 0 });
   document.documentElement.classList.add('gate-lock');
   window.scrollTo(0, 0);
   lenis && lenis.stop();
@@ -28,6 +30,7 @@ export function initHeroIntro(lenis) {
       defaults: { ease: 'power3.out' },
       onComplete: () => {
         gate.remove();
+        gsap.set('header', { clearProps: 'transform,opacity' });
         document.documentElement.classList.remove('gate-lock');
         lenis && lenis.start();
         ScrollTrigger.refresh(); // sesudah semua animasi selesai, supaya tidak patah di tengah gerak
@@ -41,6 +44,7 @@ export function initHeroIntro(lenis) {
       .to(q('[data-gate-vignette]'), { opacity: 0, duration: 2, ease: 'sine.inOut' }, 0.1)
       // foto zoom-out terus melambat setelah daun lewat
       .to('[data-hero-photo]', { scale: 1, duration: 3, ease: 'power3.out' }, 0.05)
+      .to('header', { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 1.5)
       .to('[data-line]', { yPercent: 0, duration: 1, stagger: 0.14, ease: 'power3.out' }, 1.6)
       .fromTo('[data-hero]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 1.9)
       .fromTo('[data-ticket]', { y: -120, rotate: -8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'bounce.out' }, 2.3);

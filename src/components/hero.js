@@ -67,9 +67,10 @@ export function hero() {
       <div data-gate-vignette class="absolute inset-0" style="background:radial-gradient(ellipse 70% 65% at 50% 45%, transparent 35%, rgb(2 6 8 / .75) 100%)"></div>
       <div data-gate-left class="absolute inset-y-0 left-0 w-[62%] sm:w-[52%]">${foliage(7)}</div>
       <div data-gate-right class="absolute inset-y-0 right-0 w-[62%] sm:w-[52%]"><div class="h-full w-full" style="transform:scaleX(-1)">${foliage(31)}</div></div>
-      <div data-gate-hint class="absolute inset-x-0 top-[58%] flex flex-col items-center gap-3 text-white">
-        <span class="gate-ring grid h-12 w-12 place-items-center rounded-full border border-white/70"><span class="h-2.5 w-2.5 rounded-full bg-white"></span></span>
-        <span class="font-mono text-[11px] uppercase tracking-[0.34em] sm:text-xs">Klik untuk masuk</span>
+      <div data-gate-hint class="absolute inset-x-0 top-[58%] flex flex-col items-center gap-4 text-white">
+        <span class="gate-ring grid h-14 w-14 place-items-center rounded-full border border-white/60 bg-white/10 backdrop-blur-sm"><span class="h-2 w-2 rounded-full bg-white"></span></span>
+        <span class="gate-label text-sm font-medium tracking-[0.12em] sm:text-base">Klik untuk masuk</span>
+        <span class="gate-line h-8 w-px bg-white/70" aria-hidden="true"></span>
       </div>
     </button>
 

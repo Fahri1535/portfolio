@@ -90,6 +90,13 @@ body::before {
 [data-gate-left], [data-gate-right] { will-change: transform; }
 @keyframes gate-pulse { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .5); } 100% { box-shadow: 0 0 0 22px rgb(255 255 255 / 0); } }
 .gate-ring { animation: gate-pulse 1.8s ease-out infinite; }
+/* Selama gerbang: kursor biru disembunyikan supaya tidak dobel dengan petunjuk klik */
+.gate-lock .cursor-ring, .gate-lock .cursor-dot { opacity: 0 !important; }
+.gate-lock [data-gate] { cursor: pointer; }
+.gate-label { text-shadow: 0 1px 12px rgb(0 0 0 / .55); }
+@keyframes gate-line { 0%, 100% { transform: scaleY(.35); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+.gate-line { transform-origin: top; animation: gate-line 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gate-ring, .gate-line { animation: none; } }
 
 
 /* ---- Kartu angka berbentuk map ---- */
