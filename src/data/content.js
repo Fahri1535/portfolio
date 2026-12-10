@@ -34,7 +34,12 @@ export const projects = [
       '5 peran pengguna: pasien, petugas, dokter, perawat, dan admin.',
       'Tiket antrian, jadwal dokter, rujukan, rawat inap, serta modul IGD dengan triase dan pengelolaan bed.',
     ],
-    image: `${B}images/giliranku.jpg`,
+    image: `${B}images/giliranku-1.jpg`,
+    images: [
+      `${B}images/giliranku-1.jpg`,
+      `${B}images/giliranku-2.jpg`,
+      `${B}images/giliranku-3.jpg`,
+    ],
     github: '',
     demo: '',
   },

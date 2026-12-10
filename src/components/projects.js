@@ -6,13 +6,20 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
 
 function phone(p) {
+  const imgs = p.images && p.images.length ? p.images : [p.image];
+  const multi = imgs.length > 1;
+  const slides = imgs.map((src, i) => `<div class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="lazy" draggable="false" class="h-full w-full select-none object-cover object-top" onerror="this.remove()" /></div>`).join('');
+  const dots = multi ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
   return `
-  <div class="mx-auto w-44 rounded-[2rem] border-[5px] border-fg/15 bg-bg p-1 shadow-2xl shadow-black/30 sm:w-48">
-    <div class="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-surface">
-      <div class="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-full bg-fg/15"></div>
-      <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-lg font-semibold text-muted/40">${p.title}</div>
-      <img src="${p.image}" alt="Tampilan ${p.title}" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" onerror="this.remove()" />
+  <div data-slider="${imgs.length}" class="mx-auto w-44 sm:w-48">
+    <div class="rounded-[2rem] border-[5px] border-fg/15 bg-bg p-1 shadow-2xl shadow-black/30">
+      <div class="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-surface">
+        <div class="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-full bg-fg/15"></div>
+        <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-lg font-semibold text-muted/40">${p.title}</div>
+        <div data-track class="absolute inset-0 flex touch-pan-y transition-transform duration-500 ease-out">${slides}</div>
+      </div>
     </div>
+    ${dots}
   </div>`;
 }
 
@@ -62,7 +69,35 @@ export function projectsSection() {
   </section>`;
 }
 
+function initSliders() {
+  document.querySelectorAll('[data-slider]').forEach((root) => {
+    const n = +root.dataset.slider;
+    if (n < 2) return;
+    const track = root.querySelector('[data-track]');
+    const dots = root.querySelectorAll('[data-dot]');
+    let i = 0, timer, x0 = null;
+    const go = (k) => {
+      i = (k + n) % n;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, j) => { d.classList.toggle('w-6', j === i); d.classList.toggle('bg-accent', j === i); d.classList.toggle('w-1.5', j !== i); d.classList.toggle('bg-fg/25', j !== i); });
+    };
+    const play = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 4000); };
+    dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.dot); play(); }));
+    track.addEventListener('pointerdown', (e) => { x0 = e.clientX; clearInterval(timer); });
+    window.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 30) go(i + (dx < 0 ? 1 : -1));
+      play();
+    });
+    root.addEventListener('mouseenter', () => clearInterval(timer));
+    root.addEventListener('mouseleave', play);
+    play();
+  });
+}
+
 export function initProjects() {
+  initSliders();
   const btns = document.querySelectorAll('[data-filter]');
   const items = document.querySelectorAll('[data-project]');
   btns.forEach((b) => b.addEventListener('click', () => {
