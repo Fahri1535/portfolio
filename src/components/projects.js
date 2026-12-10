@@ -1,6 +1,6 @@
 import { projects } from '../data/content.js';
 import { sectionHead, icons } from './ui.js';
-import { arcsBg } from './decor.js';
+import { blueprintBg } from './decor.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -86,7 +86,7 @@ export function projectsSection() {
   const web = projects.filter((p) => typeOf(p) === 'web');
   return `
   <section id="proyek" class="relative isolate overflow-hidden">
-    ${arcsBg()}
+    ${blueprintBg()}
     <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Proyek', 'Proyek yang pernah saya bangun')}
     <div class="grid grid-cols-3 gap-3 sm:gap-6" data-reveal>

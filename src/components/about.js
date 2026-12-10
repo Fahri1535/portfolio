@@ -76,7 +76,12 @@ export function about() {
         <div class="relative order-1 mx-auto w-48 sm:w-56 lg:order-2 lg:w-64" data-reveal>
           <div class="pointer-events-none absolute inset-x-4 bottom-0 top-8 rounded-full bg-accent/20 blur-3xl"></div>
           <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-[140%] -translate-x-1/2 bg-gradient-to-r from-transparent via-line to-transparent"></div>
-          <img src="${B}images/foto-tentang.png" data-base="${B}images/" alt="Foto ${profile.name}" loading="lazy" onerror="${tryNext}" onload="${onLoad}" class="relative block max-h-[24rem] w-full object-contain object-bottom" style="${softEdge}" />
+          <div class="relative" data-reveal-photo>
+            <div class="photo-base">
+              <img src="${B}images/foto-tentang.png" data-base="${B}images/" alt="Foto ${profile.name}" loading="lazy" onerror="${tryNext}" onload="${onLoad}" class="relative block max-h-[24rem] w-full object-contain object-bottom" style="${softEdge}" />
+            </div>
+            <img src="${B}images/foto-tentang-spiderman.png" alt="" aria-hidden="true" data-reveal-layer class="photo-layer pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom" />
+          </div>
         </div>
 
         <div class="order-3 flex max-w-md flex-col gap-4 text-center lg:justify-self-start lg:text-left" data-reveal>

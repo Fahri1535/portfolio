@@ -19,6 +19,7 @@ import { initHeroIntro } from './animations/heroIntro.js';
 import { initScrollReveal } from './animations/scrollReveal.js';
 import { initCardHover } from './animations/cardHover.js';
 import { initCursor } from './animations/cursor.js';
+import { initPhotoReveal } from './animations/photoReveal.js';
 import { initSectionTransitions } from './animations/sectionTransition.js';
 
 // Setiap refresh / buka ulang selalu mulai dari atas (gerbang "klik untuk masuk"), bukan di posisi scroll terakhir
@@ -48,3 +49,4 @@ if (reduce) {
   if (window.matchMedia('(hover: hover)').matches) { initCardHover(); initCursor(); }
 }
 initTimeline(reduce);
+initPhotoReveal();

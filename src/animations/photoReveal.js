@@ -8,9 +8,9 @@ export function initPhotoReveal() {
 
     const tick = () => {
       x += (tx - x) * 0.2; y += (ty - y) * 0.2; r += (tr - r) * 0.15;
-      layer.style.setProperty('--x', x.toFixed(1) + 'px');
-      layer.style.setProperty('--y', y.toFixed(1) + 'px');
-      layer.style.setProperty('--r', Math.max(0, r).toFixed(1) + 'px');
+      box.style.setProperty('--x', x.toFixed(1) + 'px');
+      box.style.setProperty('--y', y.toFixed(1) + 'px');
+      box.style.setProperty('--r', Math.max(0, r).toFixed(1) + 'px');
       raf = (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3) ? requestAnimationFrame(tick) : 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
