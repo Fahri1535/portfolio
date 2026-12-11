@@ -1,33 +1,43 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Pola: scrub tanpa pin (pin membuat pin-spacer yang sering rusak di mobile / konten dinamis).
+// Pita transisi. Di HP: gerak teks pakai CSS scroll-driven (jalan di compositor, tidak lewat JS)
+// kalau browser mendukung; clip-path (berat di-repaint) hanya dipakai di perangkat dengan mouse.
 export function initSectionTransitions() {
+  const css = window.CSS && CSS.supports('animation-timeline: view()');
+  const pointer = window.matchMedia('(hover: hover)').matches;
+
   gsap.utils.toArray('[data-band]').forEach((band) => {
     const inner = band.querySelector('[data-band-inner]');
     const row = band.querySelector('[data-band-row]');
 
-    // Pita melebar dari kartu membulat menjadi selebar layar saat masuk
-    gsap.fromTo(
-      inner,
-      { clipPath: 'inset(0% 6% 0% 6% round 1.5rem)' },
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 0rem)',
-        ease: 'none',
-        scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 45%', scrub: true },
-      }
-    );
+    if (pointer) {
+      gsap.fromTo(
+        inner,
+        { clipPath: 'inset(0% 6% 0% 6% round 1.5rem)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0rem)',
+          ease: 'none',
+          scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 45%', scrub: true },
+        }
+      );
+    } else {
+      band.classList.add('band-static');
+    }
 
-    // Teks menyapu ke kiri sejauh satu pasang kata (4 salinan => 25%)
-    gsap.fromTo(
-      row,
-      { xPercent: 0 },
-      {
-        xPercent: -25,
-        ease: 'none',
-        force3D: true,
-        scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-      }
-    );
+    if (css) {
+      band.classList.add('band-css');
+    } else {
+      gsap.fromTo(
+        row,
+        { xPercent: 0 },
+        {
+          xPercent: -25,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: pointer ? 0.6 : true },
+        }
+      );
+    }
   });
 }

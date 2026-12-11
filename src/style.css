@@ -128,12 +128,19 @@ body::before {
 
 
 /* ---- Transisi antar-bagian (teks besar, satu baris) ---- */
-.band { position: relative; margin: 1rem 0; overflow: hidden; }
+.band { position: relative; margin: 1rem 0; overflow: hidden; contain: layout paint; }
 .band-inner {
   position: relative; overflow: hidden; padding: .7rem 0 .85rem;
   background: rgb(var(--fg)); color: rgb(var(--bg));
-  will-change: clip-path;
 }
+.band-static .band-inner { will-change: auto; }
+@media (hover: hover) { .band-inner { will-change: clip-path; } }
+.band-row { backface-visibility: hidden; transform: translateZ(0); }
+@keyframes band-sweep { to { transform: translate3d(-25%, 0, 0); } }
+@supports (animation-timeline: view()) {
+  .band-css .band-row { animation: band-sweep linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .band-css .band-row { animation: none; } }
 .band-meta {
   display: flex; justify-content: space-between; padding: 0 clamp(1.25rem, 4vw, 3rem) .4rem;
   font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .65;
