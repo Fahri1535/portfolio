@@ -184,7 +184,7 @@ body::before {
 .folder-front {
   position: absolute; inset: auto 0 0; z-index: 2; height: 58%; display: flex; align-items: flex-end; justify-content: space-between;
   padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(var(--line));
-  background: rgb(var(--surface) / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgb(var(--surface) / .96);
   transition: border-color .3s;
 }
 .folder-dot { width: .7rem; height: .7rem; border-radius: 999px; border: 2px solid rgb(var(--line)); transition: all .3s; }
@@ -200,7 +200,7 @@ body::before {
 
 .project-modal { margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 1rem; background: transparent; overflow-y: auto; }
 .project-modal[open] { display: grid; place-items: center; }
-.project-modal::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(4px); }
+.project-modal::backdrop { background: rgb(0 0 0 / .68); }
 .modal-panel {
   position: relative; width: 100%; max-width: 64rem; padding: 1.5rem; border-radius: 1.5rem; color: rgb(var(--fg));
   border: 1px solid rgb(var(--line)); background: rgb(var(--surface)); box-shadow: 0 30px 80px rgb(0 0 0 / .4);
@@ -232,7 +232,13 @@ body::before {
 .bp-trace-r { right: 0; top: 38%; transform: scaleX(-1); }
 @media (min-width: 768px) { .bp-trace { display: block; } }
 .bp-reticle { position: absolute; right: -6rem; top: 5%; width: 20rem; height: 20rem; }
-.bp-flow { stroke-dasharray: 8 92; stroke-dashoffset: 8; animation: bp-flow 7s linear infinite; }
+.bp-flow { stroke-dasharray: 8 92; stroke-dashoffset: 8; animation: bp-flow 7s linear infinite; animation-play-state: paused; }
+#proyek.is-live .bp-flow { animation-play-state: running; }
+/* tiap lapisan latar punya layer sendiri, jadi animasi kecil tidak ikut menggambar ulang seluruh latar */
+.bp-trace, .bp-reticle { will-change: transform; contain: paint; }
+.bp-grid, .bp-glow { transform: translateZ(0); }
+.proj-card { contain: layout paint; }
+[data-rail] { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 @keyframes bp-flow { to { stroke-dashoffset: -92; } }
 @media (prefers-reduced-motion: reduce) { .bp-flow { animation: none; } }
 

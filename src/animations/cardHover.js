@@ -17,11 +17,17 @@ export function initCardHover() {
   });
 
   document.querySelectorAll('[data-spot]').forEach((el) => {
+    let raf = 0, ev;
     el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+        el.style.setProperty('--my', `${ev.clientY - r.top}px`);
+      });
+    }, { passive: true });
   });
 
   document.querySelectorAll('[data-magnetic]').forEach((btn) => {

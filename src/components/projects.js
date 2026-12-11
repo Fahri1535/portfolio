@@ -8,18 +8,18 @@ const imgsOf = (p) => (p.images && p.images.length ? p.images : [p.image]);
 
 const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
 
-function slides(p, fit) {
+function slides(p, fit, eager = true) {
   const imgs = p.images && p.images.length ? p.images : [p.image];
-  const track = imgs.map((src, i) => `<div data-i="${i}" class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.parentElement.remove()" /></div>`).join('');
+  const track = imgs.map((src, i) => `<div data-i="${i}" class="h-full w-full shrink-0"><img src="${src}" alt="Tampilan ${p.title} ${i + 1}" loading="${eager && i === 0 ? 'eager' : 'lazy'}" decoding="async" draggable="false" class="h-full w-full select-none ${fit}" onerror="this.parentElement.remove()" /></div>`).join('');
   const dots = imgs.length > 1 ? `<div class="mt-4 flex justify-center gap-2">${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Layar ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-accent' : 'w-1.5 bg-fg/25'}"></button>`).join('')}</div>` : '';
   return { n: imgs.length, track, dots };
 }
 
-function phone(p, w = 'w-44 sm:w-48') {
-  const s = slides(p, 'object-cover object-top');
+function phone(p, w = 'w-44 sm:w-48', eager = true) {
+  const s = slides(p, 'object-cover object-top', eager);
   return `
   <div data-slider="${s.n}" class="mx-auto ${w}">
-    <div class="rounded-[2rem] border-[5px] border-fg/15 bg-bg p-1 shadow-2xl shadow-black/30">
+    <div class="rounded-[2rem] border-[5px] border-fg/15 bg-bg p-1 shadow-lg shadow-black/25">
       <div class="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-surface">
         <div class="absolute left-1/2 top-1.5 z-10 h-[3%] w-1/3 -translate-x-1/2 rounded-full bg-fg/15"></div>
         <div class="absolute inset-0 grid place-items-center p-4 text-center font-display text-lg font-semibold text-muted/40">${p.title}</div>
@@ -30,11 +30,11 @@ function phone(p, w = 'w-44 sm:w-48') {
   </div>`;
 }
 
-function browser(p) {
-  const s = slides(p, 'object-cover object-top');
+function browser(p, eager = true) {
+  const s = slides(p, 'object-cover object-top', eager);
   return `
   <div data-slider="${s.n}" class="mx-auto w-full max-w-md">
-    <div class="overflow-hidden rounded-xl border border-line bg-bg shadow-2xl shadow-black/30">
+    <div class="overflow-hidden rounded-xl border border-line bg-bg shadow-lg shadow-black/25">
       <div class="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
         <span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span><span class="h-2.5 w-2.5 rounded-full bg-fg/15"></span>
         <span class="ml-3 flex-1 truncate rounded-md bg-bg px-3 py-0.5 font-mono text-[10px] text-muted">${p.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
@@ -64,8 +64,8 @@ function folder(key, label, list, on) {
 function card(p, i) {
   const t = typeOf(p);
   return `
-  <article data-project data-type="${t}" class="flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:w-[22rem]">
-    <div data-spot class="spot border-b border-line bg-bg/60 px-5 py-6">${t === 'android' ? phone(p, 'w-[6.5rem]') : browser(p)}</div>
+  <article data-project data-type="${t}" class="proj-card flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:w-[22rem]">
+    <div data-spot class="spot border-b border-line bg-bg/60 px-5 py-6">${t === 'android' ? phone(p, 'w-[6.5rem]', i < 2) : browser(p, i < 2)}</div>
     <div class="flex flex-1 flex-col p-5">
       <p class="font-mono text-xs text-accent">${p.no} <span class="text-muted">/ ${t === 'android' ? 'Android' : 'Web'}</span></p>
       <h3 class="mt-2 font-display text-2xl font-semibold tracking-tight">${p.title}</h3>
@@ -106,7 +106,8 @@ function initSlider(root) {
   const track = root.querySelector('[data-track]');
   const dots = [...root.querySelectorAll('[data-dot]')];
   if (!track || track.children.length < 2) return () => {};
-  let timer, x0 = null, busy = false;
+  let timer, x0 = null, busy = false, seen = true, hover = false;
+  const every = 4000 + Math.random() * 1200; // tiap kartu beda ritme, tidak serempak
   const count = () => track.children.length;
   const paint = (el) => {
     const cur = +el.dataset.i;
@@ -154,9 +155,14 @@ function initSlider(root) {
     track.style.transition = '';
     move(1);
   };
-  const play = () => { clearInterval(timer); timer = setInterval(() => move(1), 4000); };
+  const stop = () => clearInterval(timer);
+  const play = () => { stop(); if (seen && !hover && !document.hidden) timer = setInterval(() => move(1), every); };
+  const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; play(); }, { threshold: 0.2 });
+  io.observe(root);
+  const vis = () => play();
+  document.addEventListener('visibilitychange', vis);
   dots.forEach((d) => d.addEventListener('click', () => { goTo(+d.dataset.dot); play(); }));
-  track.addEventListener('pointerdown', (e) => { x0 = e.clientX; clearInterval(timer); });
+  track.addEventListener('pointerdown', (e) => { x0 = e.clientX; stop(); });
   const up = (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0; x0 = null;
@@ -164,11 +170,10 @@ function initSlider(root) {
     play();
   };
   window.addEventListener('pointerup', up);
-  root.addEventListener('mouseenter', () => clearInterval(timer));
-  root.addEventListener('mouseleave', play);
+  root.addEventListener('mouseenter', () => { hover = true; stop(); });
+  root.addEventListener('mouseleave', () => { hover = false; play(); });
   paint(track.firstElementChild);
-  play();
-  return () => { clearInterval(timer); window.removeEventListener('pointerup', up); };
+  return () => { stop(); io.disconnect(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pointerup', up); };
 }
 
 function initModal() {
@@ -220,6 +225,8 @@ function initRail() {
 }
 
 export function initProjects() {
+  const sec = document.getElementById('proyek');
+  if (sec) new IntersectionObserver(([en]) => sec.classList.toggle('is-live', en.isIntersecting), { rootMargin: '80px' }).observe(sec);
   document.querySelectorAll('#project-list [data-slider]').forEach(initSlider);
   initModal();
   const sync = initRail();
