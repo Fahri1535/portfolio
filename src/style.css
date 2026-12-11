@@ -273,13 +273,6 @@ body::before {
   visibility: visible;
 }
 
-/* ---- Pita: animasi scroll (compositor) ---- */
-.band { view-timeline: --band block; }
-.band-row { backface-visibility: hidden; transform: translateZ(0); }
-@keyframes band-sweep { to { transform: translate3d(-25%, 0, 0); } }
-@keyframes band-grow { to { transform: scaleX(1); } }
-@supports (animation-timeline: view()) {
-  .band-css .band-row { animation: band-sweep linear both; animation-timeline: --band; animation-range: entry 0% exit 100%; }
-  .band-css .band-bg { animation: band-grow linear both; animation-timeline: --band; animation-range: entry 0% cover 50%; }
-}
-@media (prefers-reduced-motion: reduce) { .band-css .band-row, .band-css .band-bg { animation: none; } .band-bg { transform: none; } }
+/* ---- Pita: hanya transform ---- */
+.band-row { backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .band-bg { transform: none !important; } }
