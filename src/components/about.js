@@ -50,7 +50,7 @@ export function about() {
   return `
   <section id="tentang" class="relative isolate overflow-hidden pb-8 pt-24 sm:pb-12 sm:pt-32">
     <!-- Latar garis kontur (mengikuti warna tema, memudar di atas & bawah) -->
-    <div class="pointer-events-none absolute inset-0 -z-10" style="${mask('linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)')}">
+    <div class="pointer-events-none absolute inset-0 -z-10" style="transform:translateZ(0);${mask('linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)')}">
       <div class="absolute inset-0 bg-line" style="${mask(`url(${B}images/kontur.svg) center/cover no-repeat`)}"></div>
     </div>
 
@@ -74,13 +74,13 @@ export function about() {
         </div>
 
         <div class="relative order-1 mx-auto w-48 sm:w-56 lg:order-2 lg:w-64" data-reveal>
-          <div class="pointer-events-none absolute inset-x-4 bottom-0 top-8 rounded-full bg-accent/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -inset-x-6 bottom-0 top-4" style="background:radial-gradient(closest-side,rgb(var(--accent) / .22),transparent)"></div>
           <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-[140%] -translate-x-1/2 bg-gradient-to-r from-transparent via-line to-transparent"></div>
           <div class="relative" data-reveal-photo>
             <div class="photo-base">
-              <img src="${B}images/foto-tentang.png" data-base="${B}images/" alt="Foto ${profile.name}" loading="lazy" onerror="${tryNext}" onload="${onLoad}" class="relative block max-h-[24rem] w-full object-contain object-bottom" style="${softEdge}" />
+              <img src="${B}images/foto-tentang.png" data-base="${B}images/" alt="Foto ${profile.name}" loading="eager" decoding="async" fetchpriority="low" onerror="${tryNext}" onload="${onLoad}" class="relative block max-h-[24rem] w-full object-contain object-bottom" style="${softEdge}" />
             </div>
-            <img src="${B}images/foto-tentang-spiderman.png" alt="" aria-hidden="true" data-reveal-layer class="photo-layer pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom" />
+            <img src="${B}images/foto-tentang-spiderman.png" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="low" data-reveal-layer class="photo-layer pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom" />
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export function about() {
 
       <div class="mt-5 grid gap-5 md:grid-cols-2">
         <div data-spot data-reveal class="spot relative overflow-hidden rounded-2xl border border-line bg-surface/80 p-6 sm:p-8">
-          <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56" style="background:radial-gradient(closest-side,rgb(var(--accent) / .14),transparent)"></div>
           <div class="flex items-center justify-between">
             <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Sedang dikerjakan</p>
             <span class="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted"><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>Progres</span>
@@ -106,7 +106,7 @@ export function about() {
           <div class="mt-5 flex flex-wrap gap-2"><span class="chip">PIP/KIP</span><span class="chip">SAW</span><span class="chip">WASPAS</span></div>
         </div>
         <div data-spot data-reveal class="spot relative overflow-hidden rounded-2xl border border-line bg-surface/80 p-6 sm:p-8">
-          <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56" style="background:radial-gradient(closest-side,rgb(var(--accent) / .14),transparent)"></div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Basis</p>
           <p class="mt-4 flex items-center gap-3 font-display text-2xl font-medium">
             <span class="relative grid h-9 w-9 place-items-center rounded-full bg-accent/10 text-accent"><span class="absolute inset-0 animate-ping rounded-full bg-accent/20"></span><svg viewBox="0 0 24 24" class="relative h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>

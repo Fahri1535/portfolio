@@ -1,5 +1,9 @@
 // Hover di foto "Tentang": lingkaran lembut mengikuti kursor menampilkan versi Spiderman (foto-tentang-spiderman.png).
 export function initPhotoReveal() {
+  // Decode foto di waktu senggang supaya saat bagian Tentang masuk layar tidak ada kerja decode di main thread
+  const warm = () => document.querySelectorAll('[data-reveal-photo] img').forEach((im) => im.decode && im.decode().catch(() => {}));
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 800));
+  window.addEventListener('load', () => idle(warm, { timeout: 3000 }));
   document.querySelectorAll('[data-reveal-photo]').forEach((box) => {
     const layer = box.querySelector('[data-reveal-layer]');
     if (!layer) return;
