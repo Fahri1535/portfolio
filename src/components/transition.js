@@ -5,6 +5,7 @@ export function transitionBand(word, label, no) {
   return `
   <div class="band" data-band aria-hidden="true">
     <div class="band-inner" data-band-inner>
+      <div class="band-bg" data-band-bg></div>
       <div class="band-meta"><span>${label}</span><span>${no}</span></div>
       <div class="band-row" data-band-row>${pair.repeat(4)}</div>
     </div>

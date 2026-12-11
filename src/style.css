@@ -129,18 +129,10 @@ body::before {
 
 /* ---- Transisi antar-bagian (teks besar, satu baris) ---- */
 .band { position: relative; margin: 1rem 0; overflow: hidden; contain: layout paint; }
-.band-inner {
-  position: relative; overflow: hidden; padding: .7rem 0 .85rem;
-  background: rgb(var(--fg)); color: rgb(var(--bg));
-}
-.band-static .band-inner { will-change: auto; }
-@media (hover: hover) { .band-inner { will-change: clip-path; } }
-.band-row { backface-visibility: hidden; transform: translateZ(0); }
-@keyframes band-sweep { to { transform: translate3d(-25%, 0, 0); } }
-@supports (animation-timeline: view()) {
-  .band-css .band-row { animation: band-sweep linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .band-css .band-row { animation: none; } }
+.band-inner { position: relative; overflow: hidden; padding: .7rem 0 .85rem; color: rgb(var(--bg)); }
+/* latar pita dipisah jadi layer sendiri: melebar pakai transform saja (tanpa repaint) */
+.band-bg { position: absolute; inset: 0; z-index: 0; background: rgb(var(--fg)); border-radius: 1.5rem; transform: scaleX(.9); transform-origin: center; will-change: transform; }
+.band-meta, .band-row { position: relative; z-index: 1; }
 .band-meta {
   display: flex; justify-content: space-between; padding: 0 clamp(1.25rem, 4vw, 3rem) .4rem;
   font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .65;
@@ -280,3 +272,13 @@ body::before {
   mask-composite: intersect;
   visibility: visible;
 }
+
+/* ---- Pita: animasi scroll (compositor) ---- */
+.band-row { backface-visibility: hidden; transform: translateZ(0); }
+@keyframes band-sweep { to { transform: translate3d(-25%, 0, 0); } }
+@keyframes band-grow { to { transform: scaleX(1); } }
+@supports (animation-timeline: view()) {
+  .band-css .band-row { animation: band-sweep linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  .band-css .band-bg { animation: band-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .band-css .band-row, .band-css .band-bg { animation: none; } .band-bg { transform: none; } }
