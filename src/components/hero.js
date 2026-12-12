@@ -53,7 +53,7 @@ class AbsensiController extends Controller
 }
 `;
 const codeCol = (src, align) => `<div class="gate-code" style="text-align:${align}">${`<pre>${src}</pre>`.repeat(6)}</div>`;
-const hud = 'absolute font-mono text-[10px] uppercase tracking-[0.22em] text-white/35';
+const hud = 'absolute font-mono text-[10px] uppercase tracking-[0.22em] text-white/60';
 
 export function hero() {
   const base = import.meta.env.BASE_URL;
@@ -94,12 +94,12 @@ export function hero() {
     <button type="button" data-gate class="absolute inset-0 z-20 cursor-pointer overflow-hidden" aria-label="Klik untuk masuk ke portofolio">
       <div data-gate-vignette class="absolute inset-0" style="background:repeating-linear-gradient(0deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px)"></div>
       <div data-gate-left class="gate-panel absolute inset-y-0 left-0 w-1/2 overflow-hidden" style="border-right:1px solid rgb(var(--accent) / .6);box-shadow:1px 0 24px rgb(var(--accent) / .35)">
-        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to right,#000 5%,transparent 85%);mask-image:linear-gradient(to right,#000 5%,transparent 85%)">${codeCol(JAVA, 'left')}</div>
+        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to right,#000 10%,transparent 95%);mask-image:linear-gradient(to right,#000 10%,transparent 95%)">${codeCol(JAVA, 'left')}</div>
         <span class="${hud} left-5 top-5 sm:left-8 sm:top-7">portfolio.sys &middot; v1.0</span>
         <span class="${hud} bottom-5 left-5 sm:bottom-7 sm:left-8">${profile.city}</span>
       </div>
       <div data-gate-right class="gate-panel absolute inset-y-0 right-0 w-1/2 overflow-hidden" style="border-left:1px solid rgb(var(--accent) / .6);box-shadow:-1px 0 24px rgb(var(--accent) / .35)">
-        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to left,#000 5%,transparent 85%);mask-image:linear-gradient(to left,#000 5%,transparent 85%)">${codeCol(PHP, 'right')}</div>
+        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 95%);mask-image:linear-gradient(to left,#000 10%,transparent 95%)">${codeCol(PHP, 'right')}</div>
         <span class="${hud} right-5 top-5 inline-flex items-center gap-2 sm:right-8 sm:top-7"><i class="gate-live"></i>online</span>
         <span class="${hud} bottom-5 right-5 sm:bottom-7 sm:right-8">klik untuk masuk</span>
       </div>
