@@ -10,6 +10,7 @@ import { marquee } from './components/marquee.js';
 import { skillsSection } from './components/skills.js';
 import { initTimeline } from './components/education.js';
 import { contact, initContact } from './components/contact.js';
+import { certificatesSection, initCertificates } from './components/sertifikat.js';
 import { footer } from './components/footer.js';
 import { transitionBand } from './components/transition.js';
 import { portalZoom, curtain } from './components/portal.js';
@@ -35,12 +36,13 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true }); // toolbar browser HP naik-turun tidak memicu refresh di tengah animasi
 
 document.getElementById('app').innerHTML =
-  navbar() + `<main>${hero()}${marquee()}${about()}${portalZoom('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '03')}${contact()}</main>` + footer() + curtain();
+  navbar() + `<main>${hero()}${marquee()}${about()}${portalZoom('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${transitionBand('Sertifikat', 'Selanjutnya — Sertifikat', '03')}${certificatesSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '04')}${contact()}</main>` + footer() + curtain();
 
 initTheme();
 initNavbar();
 initContact();
 initProjects();
+initCertificates();
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) {

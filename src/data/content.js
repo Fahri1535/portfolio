@@ -138,3 +138,42 @@ export const education = {
   highschool: 'SMAN 1 Tajurhalang',
   thesis: 'Sistem seleksi penerima beasiswa PIP/KIP dengan metode SAW dan WASPAS (dalam pengerjaan).',
 };
+
+// Sertifikat seminar & kegiatan (terbaru di atas). Berkas: public/images/sertifikat/*.jpg (tampilan) dan public/sertifikat/*.pdf (asli).
+export const certificates = [
+  {
+    title: 'Preparing Future Talent for the Artificial Intelligence Era',
+    type: 'Seminar Nasional', date: '25 Nov 2026',
+    org: 'Program Studi Teknik Informatika S-1, Universitas Pamulang',
+    note: 'Tema besar "Ready for What\'s Next". Narasumber: Prof. Yudho Giri Sucahyo (Universitas Indonesia) dan David Alfa Sunarna (Founder Web Ekspor). Hybrid, Auditorium Darsono dan live streaming YouTube.',
+    image: `${B}images/sertifikat/ready-for-whats-next.jpg`, pdf: `${B}sertifikat/ready-for-whats-next.pdf`,
+  },
+  {
+    title: 'Digital Transformation: From Connectivity to Sustainability, Telkomsel Jaga Bumi for a Better Future',
+    type: 'Seminar', date: 'Nov 2025',
+    org: 'Telkomsel x Universitas Pamulang',
+    note: 'Narasumber: Khairil Irfan Partomuan D. (General Manager Mobile Consumer Business, Telkomsel Region Jakarta & Banten). No. 1124/EVENT/UNPAM/XI/2025.',
+    image: `${B}images/sertifikat/telkomsel-jaga-bumi.jpg`, pdf: `${B}sertifikat/telkomsel-jaga-bumi.pdf`,
+  },
+  {
+    title: "Artificial Intelligence as Smart Solution for Indonesia's Future",
+    type: 'Seminar', date: '5 Des 2024',
+    org: 'Program Studi Teknik Informatika, Universitas Pamulang',
+    note: 'Narasumber: Ir. Onno Widodo Purbo, M.Eng., Ph.D. (Pakar IT Indonesia) dan Dr. Kahfi Heryandi Suradiradja, S.Si., M.Kom. Hybrid, Auditorium Darsono dan live streaming YouTube.',
+    image: `${B}images/sertifikat/ai-smart-solution.jpg`, pdf: `${B}sertifikat/ai-smart-solution.pdf`,
+  },
+  {
+    title: 'The Implementation of Artificial Intelligence in System Engineering and Technology in Industrial Revolution 5.0',
+    type: 'Seminar', date: '19 Okt 2023',
+    org: 'Program Studi Teknik Informatika, Universitas Pamulang',
+    note: 'Keynote speaker: Prof. Dr. Ir. Hammam Riza, M.Sc, IPU. Hybrid, Auditorium Gedung Viktor dan live streaming YouTube.',
+    image: `${B}images/sertifikat/ai-system-engineering.jpg`, pdf: `${B}sertifikat/ai-system-engineering.pdf`,
+  },
+  {
+    title: 'PKKMB 2023/2024 Ganjil: Kita UNPAM Karena Kita Bersaudara yang Berkarakter',
+    type: 'PKKMB', date: '31 Agu - 9 Sep 2023',
+    org: 'Universitas Pamulang',
+    note: 'Pengenalan kehidupan kampus bagi mahasiswa baru, diikuti secara luring dan daring (Kampus Utama, Kampus Viktor, dan LMS Universitas Pamulang).',
+    image: `${B}images/sertifikat/pkkmb-2023.jpg`, pdf: `${B}sertifikat/pkkmb-2023.pdf`,
+  },
+];

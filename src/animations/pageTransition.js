@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 
-const NAMES = { '#top': ['Beranda', '00'], '#tentang': ['Tentang', '01'], '#proyek': ['Proyek', '02'], '#skill': ['Skill', '03'], '#kontak': ['Kontak', '04'] };
+const NAMES = { '#top': ['Beranda', '00'], '#tentang': ['Tentang', '01'], '#proyek': ['Proyek', '02'], '#skill': ['Skill', '03'], '#sertifikat': ['Sertifikat', '04'], '#kontak': ['Kontak', '05'] };
 
 // Klik menu navbar = "pindah halaman": 5 bilah tirai naik menutup layar, lompat ke bagian tujuan, tirai terbuka ke atas.
 export function initPageTransition(lenis) {

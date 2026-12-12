@@ -1,6 +1,6 @@
 import { profile } from '../data/content.js';
 
-const links = [['Tentang', '#tentang'], ['Proyek', '#proyek'], ['Skill', '#skill'], ['Kontak', '#kontak']];
+const links = [['Tentang', '#tentang'], ['Proyek', '#proyek'], ['Skill', '#skill'], ['Sertifikat', '#sertifikat'], ['Kontak', '#kontak']];
 
 export function navbar() {
   const items = links.map(([t, h]) => `<a href="${h}" data-nav class="text-sm text-muted transition-colors hover:text-fg">${t}</a>`).join('');
