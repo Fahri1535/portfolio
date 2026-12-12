@@ -297,9 +297,9 @@ body::before {
 @media (prefers-reduced-motion: reduce) { .band-bg { transform: none !important; } }
 
 /* ---- Portal zoom: huruf "PORTFOLIO" solid, kamera masuk ke huruf "T" sampai warnanya memenuhi layar ---- */
-.portal { position: relative; z-index: 2; pointer-events: none; height: 100vh; height: 100svh; margin-top: 1rem; }
+.portal { position: relative; z-index: 2; pointer-events: none; height: 100vh; height: 100lvh; margin-top: 1rem; } /* lvh: tetap penuh saat toolbar browser HP menyusut */
 /* Proyek ditarik naik ke bawah portal: terlihat saat layar penuh memudar dan tidak ada layar kosong setelahnya */
-.portal + section { margin-top: calc(-100vh + 4rem); margin-top: calc(-100svh + 4rem); }
+.portal + section { margin-top: calc(-100vh + 4rem); margin-top: calc(-100lvh + 4rem); }
 .portal-stage { position: relative; height: 100%; overflow: hidden; }
 .portal-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .portal-text { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 215px; letter-spacing: -6px; fill: rgb(var(--fg)); }

@@ -32,6 +32,7 @@ window.scrollTo(0, 0);
 window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true }); // toolbar browser HP naik-turun tidak memicu refresh di tengah animasi
 
 document.getElementById('app').innerHTML =
   navbar() + `<main>${hero()}${marquee()}${about()}${portalZoom('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '03')}${contact()}</main>` + footer() + curtain();
