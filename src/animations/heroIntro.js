@@ -38,17 +38,16 @@ export function initHeroIntro(lenis) {
       },
     });
     tl.to(q('[data-gate-hint]'), { opacity: 0, y: -10, duration: 0.4, ease: 'power2.out' }, 0)
-      // daun membuka pelan, lalu memudar di akhir gerak (tidak menghilang mendadak)
-      .to(L, { xPercent: -105, scale: 1.25, duration: 2.4, ease: 'power2.inOut' }, 0.05)
-      .to(R, { xPercent: 105, scale: 1.25, duration: 2.4, ease: 'power2.inOut' }, 0.05)
-      .to([L, R], { opacity: 0, duration: 0.9, ease: 'power1.inOut' }, 1.5)
-      .to(q('[data-gate-vignette]'), { opacity: 0, duration: 2, ease: 'sine.inOut' }, 0.1)
-      // foto zoom-out terus melambat setelah daun lewat
-      .to('[data-hero-photo]', { scale: 1, duration: 3, ease: 'power3.out' }, 0.05)
-      .to('header', { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 1.5)
-      .to('[data-line]', { yPercent: 0, duration: 1, stagger: 0.14, ease: 'power3.out' }, 1.6)
-      .fromTo('[data-hero]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 1.9)
-      .fromTo('[data-ticket]', { y: -120, rotate: -8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'bounce.out' }, 2.3);
+      // dua panel terminal membuka ke kiri dan kanan
+      .to(L, { xPercent: -100, duration: 1.3, ease: 'power3.inOut' }, 0.2)
+      .to(R, { xPercent: 100, duration: 1.3, ease: 'power3.inOut' }, 0.2)
+      .to(q('[data-gate-vignette]'), { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, 0.2)
+      // foto zoom-out terus melambat setelah panel lewat
+      .to('[data-hero-photo]', { scale: 1, duration: 3, ease: 'power3.out' }, 0.2)
+      .to('header', { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 1.0)
+      .to('[data-line]', { yPercent: 0, duration: 1, stagger: 0.14, ease: 'power3.out' }, 1.1)
+      .fromTo('[data-hero]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 1.4)
+      .fromTo('[data-ticket]', { y: -120, rotate: -8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'bounce.out' }, 1.8);
   };
   gate.addEventListener('click', open);
   window.addEventListener('wheel', open, { once: true, passive: true });

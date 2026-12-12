@@ -135,5 +135,6 @@ export const education = {
   status: 'Semester 7',
   gpa: '', // contoh: '3,72/4,00' (kosongkan bila tidak ingin ditampilkan)
   course: 'Mobile Programming (proyek akhir: TaskSquad)',
+  highschool: 'SMAN 1 Tajurhalang',
   thesis: 'Sistem seleksi penerima beasiswa PIP/KIP dengan metode SAW dan WASPAS (dalam pengerjaan).',
 };

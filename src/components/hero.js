@@ -8,24 +8,52 @@ import { icons } from './ui.js';
 const POS = '51.6% 45%'; // titik fokus gambar (x, y)
 
 
-// Bingkai pepohonan di depan (siluet gelap) untuk intro "klik untuk masuk". Dibuat dari bentuk daun acak (seed tetap).
-function foliage(seed) {
-  let a = seed;
-  const rnd = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const cols = ['#04090a', '#07130f', '#0b1f16', '#10291c'];
-  const leaf = 'M0 0C22-30 22-72 0-104C-22-72-22-30 0 0Z';
-  let out = '';
-  const put = (x, y, sMin, sMax) => {
-    out += `<path d="${leaf}" fill="${cols[Math.floor(rnd() * cols.length)]}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 360).toFixed(0)}) scale(${(sMin + rnd() * (sMax - sMin)).toFixed(2)})"/>`;
-  };
-  for (let i = 0; i < 70; i++) put(rnd() * 330, 560 + rnd() * 460, 0.7, 1.7);      // semak bawah
-  for (let i = 0; i < 40; i++) put(90 + rnd() * 330, 20 + rnd() * 220, 0.6, 1.3);  // daun di dahan atas
-  for (let i = 0; i < 18; i++) put(rnd() * 120, 250 + rnd() * 350, 0.6, 1.2);      // daun di batang
-  return `<svg viewBox="0 0 600 1000" preserveAspectRatio="xMinYMax slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
-    <path d="M0 1000V0H92C132 240 70 470 122 690C150 840 112 940 168 1000Z" fill="#050a0b"/>
-    <path d="M70 110C210 150 330 80 470 170L458 205C330 140 210 205 84 205Z" fill="#050a0b"/>
-    ${out}</svg>`;
+// Intro "klik untuk masuk": jendela terminal yang mengetik sendiri di atas dua panel gelap berisi potongan kode.
+const tline = (txt, delay, dur, cls = '') =>
+  `<span class="tt ${cls}" style="--n:${txt.length};--d:${dur}s;--delay:${delay}s">${txt}</span>`;
+const PROMPT = '<span class="mr-2 shrink-0"><span class="text-emerald-400">fahri@portfolio</span><span class="text-white/50">:</span><span class="text-sky-400">~</span><span class="text-white/50">$</span></span>';
+const cmd = (txt, delay, dur) => `<div class="flex"><span class="tfade shrink-0" style="--delay:${Math.max(delay - 0.15, 0)}s">${PROMPT}</span>${tline(txt, delay, dur)}</div>`;
+const out = (html, delay, cls = '') => `<div class="tfade ${cls}" style="--delay:${delay}s">${html}</div>`;
+const ok = (txt, delay) => out(`<span class="text-emerald-400">[ ok ]</span> <span class="text-white/70">${txt}</span>`, delay);
+
+const JAVA = `public class QueueActivity extends AppCompatActivity {
+  private FirebaseFirestore db;
+
+  @Override
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    setContentView(R.layout.activity_queue);
+    db = FirebaseFirestore.getInstance();
+    loadQueue();
+  }
+
+  private void loadQueue() {
+    db.collection("antrian")
+      .orderBy("nomor")
+      .addSnapshotListener((s, e) -> {
+        if (e != null) return;
+        adapter.submit(s.toObjects(Antrian.class));
+      });
+  }
 }
+`;
+const PHP = `Route::get('/absensi', function () {
+    $qr = QrCode::size(240)->generate($token);
+    return view('absensi.scan', compact('qr'));
+});
+
+class AbsensiController extends Controller
+{
+    public function store(Request $r)
+    {
+        $data = $r->validate(['nim' => 'required']);
+        Absensi::create($data + ['waktu' => now()]);
+        return response()->json(['ok' => true]);
+    }
+}
+`;
+const codeCol = (src, align) => `<div class="gate-code" style="text-align:${align}">${`<pre>${src}</pre>`.repeat(6)}</div>`;
+const hud = 'absolute font-mono text-[10px] uppercase tracking-[0.22em] text-white/35';
 
 export function hero() {
   const base = import.meta.env.BASE_URL;
@@ -62,15 +90,37 @@ export function hero() {
     <!-- 4. Lebur ke background halaman -->
     <div class="hero-fade pointer-events-none absolute inset-0"></div>
 
-    <!-- 4b. Gerbang intro: pepohonan membingkai layar, klik untuk membuka -->
+    <!-- 4b. Gerbang intro: terminal mengetik, klik untuk membuka -->
     <button type="button" data-gate class="absolute inset-0 z-20 cursor-pointer overflow-hidden" aria-label="Klik untuk masuk ke portofolio">
-      <div data-gate-vignette class="absolute inset-0" style="background:radial-gradient(ellipse 70% 65% at 50% 45%, transparent 35%, rgb(2 6 8 / .75) 100%)"></div>
-      <div data-gate-left class="absolute inset-y-0 left-0 w-[62%] sm:w-[52%]">${foliage(7)}</div>
-      <div data-gate-right class="absolute inset-y-0 right-0 w-[62%] sm:w-[52%]"><div class="h-full w-full" style="transform:scaleX(-1)">${foliage(31)}</div></div>
-      <div data-gate-hint class="absolute inset-x-0 top-[58%] flex flex-col items-center gap-4 text-white">
-        <span class="gate-ring grid h-14 w-14 place-items-center rounded-full border border-white/60 bg-white/10 backdrop-blur-sm"><span class="h-2 w-2 rounded-full bg-white"></span></span>
-        <span class="gate-label text-sm font-medium tracking-[0.12em] sm:text-base">Klik untuk masuk</span>
-        <span class="gate-line h-8 w-px bg-white/70" aria-hidden="true"></span>
+      <div data-gate-vignette class="absolute inset-0" style="background:repeating-linear-gradient(0deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px)"></div>
+      <div data-gate-left class="gate-panel absolute inset-y-0 left-0 w-1/2 overflow-hidden" style="border-right:1px solid rgb(var(--accent) / .6);box-shadow:1px 0 24px rgb(var(--accent) / .35)">
+        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to right,#000 5%,transparent 85%);mask-image:linear-gradient(to right,#000 5%,transparent 85%)">${codeCol(JAVA, 'left')}</div>
+        <span class="${hud} left-5 top-5 sm:left-8 sm:top-7">portfolio.sys &middot; v1.0</span>
+        <span class="${hud} bottom-5 left-5 sm:bottom-7 sm:left-8">${profile.city}</span>
+      </div>
+      <div data-gate-right class="gate-panel absolute inset-y-0 right-0 w-1/2 overflow-hidden" style="border-left:1px solid rgb(var(--accent) / .6);box-shadow:-1px 0 24px rgb(var(--accent) / .35)">
+        <div class="gate-codewrap" style="-webkit-mask-image:linear-gradient(to left,#000 5%,transparent 85%);mask-image:linear-gradient(to left,#000 5%,transparent 85%)">${codeCol(PHP, 'right')}</div>
+        <span class="${hud} right-5 top-5 inline-flex items-center gap-2 sm:right-8 sm:top-7"><i class="gate-live"></i>online</span>
+        <span class="${hud} bottom-5 right-5 sm:bottom-7 sm:right-8">klik untuk masuk</span>
+      </div>
+      <div data-gate-hint class="absolute inset-0 flex items-center justify-center px-4" style="background:radial-gradient(ellipse 55% 45% at 50% 50%, rgb(var(--accent) / .2), transparent 70%)">
+        <div class="gate-win w-full max-w-xl overflow-hidden rounded-xl border border-white/15 text-left" style="background:rgb(6 10 15 / .88);box-shadow:0 0 0 1px rgb(var(--accent) / .25), 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 70px -15px rgb(var(--accent) / .55)">
+          <div class="flex items-center gap-1.5 border-b border-white/10 bg-white/[.04] px-4 py-2.5">
+            <span class="h-3 w-3 rounded-full bg-red-400/90"></span><span class="h-3 w-3 rounded-full bg-yellow-400/90"></span><span class="h-3 w-3 rounded-full bg-emerald-400/90"></span>
+            <span class="mx-auto font-mono text-[11px] text-white/45">fahri@portfolio: ~</span>
+            <span class="w-12"></span>
+          </div>
+          <div class="min-h-[15.5rem] space-y-1.5 px-5 py-5 font-mono text-[13px] leading-relaxed text-white/90 sm:text-[15px]">
+            ${cmd('whoami', 0.4, 0.5)}
+            ${out(profile.name, 1.0, 'text-white')}
+            ${cmd('./portfolio --start', 1.5, 1.0)}
+            ${ok('memuat proyek', 2.7)}
+            ${ok('memuat skill &amp; sertifikat', 2.95)}
+            ${ok('menyiapkan tampilan', 3.2)}
+            <div class="tfade flex items-center gap-3 pt-1" style="--delay:3.3s"><span class="gate-bar" style="--d:1s;--delay:3.3s"><i></i></span><span class="text-xs text-white/50">100%</span></div>
+            <div class="flex pt-2">${tline('› klik untuk masuk', 4.4, 0.8, 'tt--last text-accent')}</div>
+          </div>
+        </div>
       </div>
     </button>
 

@@ -1,13 +1,9 @@
-import { education as e, projects } from '../data/content.js';
-import { sectionHead } from './ui.js';
-import { notebookBg } from './decor.js';
+import { education as e } from '../data/content.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Timeline dua kolom: Pendidikan (kiri) dan Jejak proyek (kanan, diambil otomatis dari daftar proyek).
+// Timeline latar belakang akademik (dipakai di section Tentang).
 // Garis terisi mengikuti scroll, node menyala satu per satu.
-const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'Android' : 'Web');
-
 const item = ({ title, meta, body, tag, current }) => `
   <li data-tl-item data-reveal class="relative pb-8 last:pb-0">
     <span data-tl-node class="tl-node absolute -left-[2.625rem] top-5 grid h-5 w-5 place-items-center rounded-full border border-line bg-bg">
@@ -34,24 +30,15 @@ const column = (label, items) => `
     </ol>
   </div>`;
 
-export function educationSection() {
+export function academicTimeline() {
+  const chips = '<span class="mt-3 flex flex-wrap gap-2"><span class="chip">PIP/KIP</span><span class="chip">SAW</span><span class="chip">WASPAS</span></span>';
+  // urutan: terbaru / sedang berjalan di atas, paling lama di bawah
   const edu = [
+    { title: 'Skripsi', body: e.thesis + chips, tag: 'Dalam pengerjaan', current: true },
     { title: e.school, meta: `${e.major}${e.gpa ? ` | IPK ${e.gpa}` : ''}`, tag: e.status, current: true },
-    { title: 'Mata kuliah relevan', body: e.course },
-    { title: 'Skripsi', body: e.thesis, tag: 'Dalam pengerjaan' },
+    { title: e.highschool, meta: 'Pendidikan menengah atas' },
   ];
-  const work = projects.map((p) => ({ title: p.title, meta: p.subtitle, tag: `${p.no} · ${typeOf(p)}` }));
-  return `
-  <section id="pendidikan" class="relative isolate overflow-hidden">
-    ${notebookBg()}
-    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
-    ${sectionHead('Pendidikan', 'Latar belakang akademik')}
-    <div class="grid gap-12 md:grid-cols-2 md:gap-10">
-      ${column('Pendidikan', edu)}
-      ${column('Jejak proyek', work)}
-    </div>
-    </div>
-  </section>`;
+  return column('Latar belakang akademik', edu);
 }
 
 export function initTimeline(reduce) {

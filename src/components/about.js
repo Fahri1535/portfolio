@@ -1,5 +1,6 @@
 import { profile, stats, education } from '../data/content.js';
 import { icons } from './ui.js';
+import { academicTimeline } from './education.js';
 
 // Section Tentang: latar garis kontur + potret setengah badan di tengah (nama kiri, ringkasan kanan), lalu deretan angka.
 // Aset: public/images/about-orang.webp (potret, latar transparan) dan public/images/kontur.svg (pola garis).
@@ -24,18 +25,18 @@ export function about() {
     ['--r:5deg;--r2:7deg;--lift:-0.6rem;left:23%', 'w-8 bg-accent/40'],
   ];
   const paper = ([st, bar]) => `
-      <div class="folder-paper" style="${st}">
+      <div class="sfolder-paper" style="${st}">
         <div class="h-2 rounded-full ${bar}"></div>
         <div class="mt-3 h-1.5 w-full rounded-full bg-line"></div>
         <div class="mt-2 h-1.5 w-4/5 rounded-full bg-line"></div>
         <div class="mt-2 h-1.5 w-3/5 rounded-full bg-line"></div>
       </div>`;
   const statCell = (s, i) => `
-    <div class="folder group">
-      <div class="folder-tab"></div>
-      <div class="folder-back"></div>
+    <div class="sfolder group">
+      <div class="sfolder-tab"></div>
+      <div class="sfolder-back"></div>
       ${papers.map(paper).join('')}
-      <div data-spot class="spot folder-front">
+      <div data-spot class="spot sfolder-front">
         <div class="flex items-start justify-between">
           <p class="font-mono text-[11px] tracking-[0.2em] text-muted">0${i + 1}</p>
           <span class="grid h-7 w-7 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">${icons.arrow}</span>
@@ -95,26 +96,19 @@ export function about() {
         ${stats.slice(0, 3).map(statCell).join('')}
       </div>
 
-      <div class="mt-5 grid gap-5 md:grid-cols-2">
-        <div data-spot data-reveal class="spot relative overflow-hidden rounded-2xl border border-line bg-surface/80 p-6 sm:p-8">
-          <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56" style="background:radial-gradient(closest-side,rgb(var(--accent) / .14),transparent)"></div>
-          <div class="flex items-center justify-between">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Sedang dikerjakan</p>
-            <span class="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted"><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>Progres</span>
-          </div>
-          <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">${education.thesis}</p>
-          <div class="mt-5 flex flex-wrap gap-2"><span class="chip">PIP/KIP</span><span class="chip">SAW</span><span class="chip">WASPAS</span></div>
-        </div>
-        <div data-spot data-reveal class="spot relative overflow-hidden rounded-2xl border border-line bg-surface/80 p-6 sm:p-8">
+      <!-- Latar belakang akademik: kartu basis + timeline -->
+      <div class="mt-16 grid gap-8 md:grid-cols-[1fr_1.5fr] md:items-start md:gap-10">
+        <div data-spot data-reveal class="spot relative overflow-hidden rounded-2xl border border-line bg-surface/80 p-6 sm:p-8 md:sticky md:top-24">
           <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56" style="background:radial-gradient(closest-side,rgb(var(--accent) / .14),transparent)"></div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Basis</p>
           <p class="mt-4 flex items-center gap-3 font-display text-2xl font-medium">
             <span class="relative grid h-9 w-9 place-items-center rounded-full bg-accent/10 text-accent"><span class="absolute inset-0 animate-ping rounded-full bg-accent/20"></span><svg viewBox="0 0 24 24" class="relative h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>
             ${profile.city}
           </p>
-          <p class="mt-2 text-sm text-muted">${education.school}, ${education.status}</p>
+          <p class="mt-2 text-sm text-muted">${education.status}</p>
           ${semester ? `<div class="mt-5 flex gap-1.5" aria-hidden="true">${segs}</div><p class="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Semester ${semester} dari 8</p>` : ''}
         </div>
+        ${academicTimeline()}
       </div>
     </div>
   </section>`;

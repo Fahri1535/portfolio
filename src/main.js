@@ -8,10 +8,11 @@ import { about } from './components/about.js';
 import { projectsSection, initProjects } from './components/projects.js';
 import { marquee } from './components/marquee.js';
 import { skillsSection } from './components/skills.js';
-import { educationSection, initTimeline } from './components/education.js';
+import { initTimeline } from './components/education.js';
 import { contact, initContact } from './components/contact.js';
 import { footer } from './components/footer.js';
 import { transitionBand } from './components/transition.js';
+import { portalZoom, curtain } from './components/portal.js';
 
 import { initTheme } from './animations/theme.js';
 import { initSmoothScroll } from './animations/smoothScroll.js';
@@ -21,6 +22,8 @@ import { initCardHover } from './animations/cardHover.js';
 import { initCursor } from './animations/cursor.js';
 import { initPhotoReveal } from './animations/photoReveal.js';
 import { initSectionTransitions } from './animations/sectionTransition.js';
+import { initPortalZoom } from './animations/portalZoom.js';
+import { initPageTransition } from './animations/pageTransition.js';
 
 // Setiap refresh / buka ulang selalu mulai dari atas (gerbang "klik untuk masuk"), bukan di posisi scroll terakhir
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -31,7 +34,7 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload();
 gsap.registerPlugin(ScrollTrigger);
 
 document.getElementById('app').innerHTML =
-  navbar() + `<main>${hero()}${marquee()}${about()}${transitionBand('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${educationSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '03')}${contact()}</main>` + footer();
+  navbar() + `<main>${hero()}${marquee()}${about()}${portalZoom('Portfolio', 'Selanjutnya — Proyek', '01')}${projectsSection()}${transitionBand('Skill', 'Selanjutnya — Teknologi', '02')}${skillsSection()}${transitionBand('Kontak', 'Selanjutnya — Hubungi saya', '03')}${contact()}</main>` + footer() + curtain();
 
 initTheme();
 initNavbar();
@@ -44,8 +47,10 @@ if (reduce) {
 } else {
   const lenis = initSmoothScroll();
   initHeroIntro(lenis);
+  initPortalZoom();
   initScrollReveal();
   initSectionTransitions();
+  initPageTransition(lenis);
   if (window.matchMedia('(hover: hover)').matches) { initCardHover(); initCursor(); }
 }
 initTimeline(reduce);
