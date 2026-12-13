@@ -4,10 +4,10 @@ const B = import.meta.env.BASE_URL;
 export const profile = {
   name: 'Mohamad Fahri Akbar',
   role: 'Android & Web Developer',
-  tagline: 'Mahasiswa Teknik Informatika semester 7 yang membangun aplikasi Android native dan web multi-peran, lengkap dengan deployment Docker.',
+  tagline: 'Mahasiswa Teknik Informatika semester 7 yang membangun aplikasi Android native, web multi-peran dengan deployment Docker, dan game 2D.',
   summary: [
-    'Mahasiswa S1 Teknik Informatika Universitas Pamulang semester 7 dengan pengalaman membangun aplikasi Android native (Java, Firebase) dan aplikasi web (Laravel).',
-    'Terbiasa mengerjakan sistem multi-peran seperti pasien, dokter, petugas, dan admin, serta men-deploy aplikasi web dengan Docker. Mencari kesempatan magang atau posisi entry-level di bidang pengembangan perangkat lunak.',
+    'Mahasiswa S1 Teknik Informatika Universitas Pamulang semester 7 dengan pengalaman membangun aplikasi Android native (Java, Firebase), aplikasi web (Laravel), REST API, dan game 2D.',
+    'Terbiasa mengerjakan sistem multi-peran seperti pasien, dokter, petugas, dan admin, merancang basis data, serta men-deploy aplikasi web dengan Docker. Mencari kesempatan magang atau posisi entry-level di bidang pengembangan perangkat lunak.',
   ],
   email: 'mfahriakbar15@gmail.com',
   phone: '089604067142',
@@ -92,6 +92,37 @@ export const projects = [
     github: 'https://github.com/Fahri1535/Absensi-QR-Code',
     demo: '',
   },
+  {
+    no: 'A-005',
+    title: 'Sensor Forest Runner',
+    subtitle: 'Game 2D lari melewati rintangan (Mobile)',
+    stack: ['Game 2D', 'Sensor Perangkat'],
+    points: [
+      'Kontrol ganda: sensor perangkat atau tombol, bisa dipilih lewat menu pengaturan.',
+      'Animasi karakter (lompat, roll, memukul kelelawar), item buff acak, rage mode, dan dua tema musik berbeda untuk menu dan gameplay.',
+    ],
+    image: `${B}images/sensor-forest-runner-1.jpg`,
+    images: [
+      `${B}images/sensor-forest-runner-1.jpg`,
+      `${B}images/sensor-forest-runner-2.jpg`,
+      `${B}images/sensor-forest-runner-3.jpg`,
+    ],
+    github: '',
+    demo: '',
+  },
+  {
+    no: 'A-006',
+    title: 'E-Siska',
+    subtitle: 'Sistem informasi sekolah, REST API (Web, proyek kelompok PKM)',
+    stack: ['Node.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    points: [
+      'Proyek kelompok PKM untuk SDN Ciater 02: 4 peran (admin, guru, wali kelas, siswa) dengan data master, jadwal, absensi, nilai, dan rapor.',
+      'Autentikasi JWT, enkripsi password (bcrypt), akses berbasis peran, rate limiting, dan pengujian otomatis dengan Jest.',
+    ],
+    image: `${B}images/e-siska-1.jpg`,
+    github: 'https://github.com/AmrEmirate/E-Siska-API',
+    demo: '',
+  },
 ];
 
 // level: Basic, Intermediate, Upper Intermediate, Advanced
@@ -108,6 +139,7 @@ export const skills = [
     { name: 'Laravel 12', level: 'Intermediate' },
     { name: 'PHP', level: 'Intermediate' },
     { name: 'RBAC (Spatie Permission)', level: 'Intermediate' },
+    { name: 'JavaScript, HTML & CSS', level: 'Basic' },
     { name: 'Tailwind CSS & Vite', level: 'Basic' },
     { name: 'Spring Boot', level: 'Basic' },
     { name: 'JSP/Servlet', level: 'Basic' },

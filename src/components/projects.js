@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const imgsOf = (p) => (p.images && p.images.length ? p.images : [p.image]);
 
-const typeOf = (p) => (/\(android\)/i.test(p.subtitle) ? 'android' : 'web');
+const typeOf = (p) => (/\((android|mobile)\)/i.test(p.subtitle) ? 'android' : 'web');
 
 function slides(p, fit, eager = true) {
   const imgs = p.images && p.images.length ? p.images : [p.image];
