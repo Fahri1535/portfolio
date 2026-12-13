@@ -331,3 +331,18 @@ html { overflow-x: clip; }
 .cert:hover .cert-badge, .cert:focus-visible .cert-badge { opacity: 1; transform: none; }
 @media (hover: none) { .cert-badge { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cert-frame, .cert-badge { transition: none; } }
+
+
+/* ---- Latar Sertifikat: rosette guilloche + segel + kilau ---- */
+.bp-rosette, .bp-seal { position: absolute; will-change: transform; contain: paint; }
+.bp-rosette svg, .bp-seal svg { width: 100%; height: 100%; display: block; }
+.bp-rosette { width: 38rem; height: 38rem; -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%); mask-image: radial-gradient(closest-side, #000 52%, transparent 100%); }
+.bp-rosette-a { left: -17rem; top: 4%; }
+.bp-rosette-b { right: -19rem; bottom: 2%; opacity: .75; transform: rotate(18deg); }
+@media (min-width: 768px) { .bp-rosette { width: 52rem; height: 52rem; } .bp-rosette-a { left: -22rem; } .bp-rosette-b { right: -24rem; } }
+.bp-seal { right: clamp(1rem, 6vw, 5rem); top: 2.2rem; width: 8.5rem; height: 11.9rem; opacity: .9; display: none; }
+@media (min-width: 1024px) { .bp-seal { display: block; } }
+.bp-spark { position: absolute; fill: rgb(var(--accent) / .55); opacity: .3; animation: bp-twinkle 4.2s ease-in-out infinite; animation-play-state: paused; }
+#sertifikat.is-live .bp-spark { animation-play-state: running; }
+@keyframes bp-twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .85; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .bp-spark { animation: none; } }

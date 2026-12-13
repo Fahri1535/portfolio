@@ -13,7 +13,7 @@ export const profile = {
   phone: '089604067142',
   city: 'Depok, Jawa Barat',
   github: 'https://github.com/Fahri1535',
-  linkedin: 'https://www.linkedin.com/in/mohamad-fahri-4a7503455/',
+  linkedin: 'https://www.linkedin.com/in/mohamad-fahri-akbar-4a7503455/',
   cvFile: `${B}CV-Mohamad-Fahri-Akbar.pdf`,
   photo: `${B}images/foto-profil.jpg`,
 };
@@ -40,7 +40,7 @@ export const projects = [
       `${B}images/giliranku-2.jpg`,
       `${B}images/giliranku-3.jpg`,
     ],
-    github: '',
+    github: 'https://github.com/Fahri1535/giliran',
     demo: '',
   },
   {
@@ -107,16 +107,16 @@ export const projects = [
       `${B}images/sensor-forest-runner-2.jpg`,
       `${B}images/sensor-forest-runner-3.jpg`,
     ],
-    github: '',
+    github: 'https://github.com/Fahri1535/SensorForestRunner',
     demo: '',
   },
   {
     no: 'A-006',
     title: 'E-Siska',
-    subtitle: 'Sistem informasi sekolah, REST API (Web, proyek kelompok PKM)',
+    subtitle: 'REST API sistem informasi sekolah (Web, proyek kelompok PKM)',
     stack: ['Node.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
     points: [
-      'Proyek kelompok PKM untuk SDN Ciater 02: 4 peran (admin, guru, wali kelas, siswa) dengan data master, jadwal, absensi, nilai, dan rapor.',
+      'Proyek kelompok dalam program PKM untuk SDN Ciater 02: REST API dengan 4 peran (admin, guru, wali kelas, siswa) mencakup data master, jadwal, absensi, nilai, dan rapor.',
       'Autentikasi JWT, enkripsi password (bcrypt), akses berbasis peran, rate limiting, dan pengujian otomatis dengan Jest.',
     ],
     image: `${B}images/e-siska-1.jpg`,

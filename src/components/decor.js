@@ -128,3 +128,47 @@ export const signalBg = () => {
     <div class="bp-glow" style="left:78%;top:50%"></div>
   </div>`;
 };
+
+// ---------- Sertifikat: rosette guilloche (pola pengaman kertas sertifikat) + segel bertali pita + kilau ----------
+const rosette = (() => {
+  const c = [];
+  for (let i = 0; i < 36; i++) c.push(`<ellipse cx="400" cy="400" rx="380" ry="118" transform="rotate(${i * 5} 400 400)"/>`);
+  for (let i = 0; i < 24; i++) c.push(`<ellipse cx="400" cy="400" rx="250" ry="70" transform="rotate(${(i * 7.5 + 3).toFixed(1)} 400 400)" style="stroke:rgb(var(--accent) / .16)"/>`);
+  c.push('<circle cx="400" cy="400" r="392"/><circle cx="400" cy="400" r="118" style="stroke:rgb(var(--accent) / .3)"/><circle cx="400" cy="400" r="40" style="stroke:rgb(var(--accent) / .3)"/>');
+  return `<svg viewBox="0 0 800 800" fill="none" style="stroke:rgb(var(--accent) / .2);stroke-width:1">${c.join('')}</svg>`;
+})();
+
+const seal = (() => {
+  const pts = [];
+  for (let i = 0; i < 48; i++) {
+    const a = (i * Math.PI) / 24, r = i % 2 ? 72 : 80;
+    pts.push(`${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  const star = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 13 : 31;
+    star.push(`${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `<svg viewBox="0 0 200 280" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g style="fill:rgb(var(--bg));stroke:rgb(var(--accent) / .55);stroke-width:1.6">
+      <path d="M70 158 52 262 78 246 92 268 96 170Z"/><path d="M130 158 148 262 122 246 108 268 104 170Z"/>
+    </g>
+    <path d="M${pts.join('L')}Z" style="fill:rgb(var(--bg));stroke:rgb(var(--accent) / .7);stroke-width:1.8"/>
+    <circle cx="100" cy="100" r="60" style="stroke:rgb(var(--accent) / .55);stroke-width:1.5"/>
+    <circle cx="100" cy="100" r="52" style="stroke:rgb(var(--accent) / .45);stroke-width:1.5;stroke-dasharray:2 6"/>
+    <path d="M${star.join('L')}Z" style="fill:rgb(var(--accent) / .28);stroke:rgb(var(--accent) / .85);stroke-width:1.8"/>
+  </svg>`;
+})();
+
+const spark = (l, t, size, delay) => `<svg class="bp-spark" viewBox="0 0 24 24" style="left:${l};top:${t};width:${size};height:${size};animation-delay:${delay}s"><path d="M12 0C12 8 16 12 24 12 16 12 12 16 12 24 12 16 8 12 0 12 8 12 12 8 12 0Z"/></svg>`;
+
+export const certBg = () => `
+  <div class="bp" aria-hidden="true">
+    <div class="bp-fade-y">
+      <div class="bp-rosette bp-rosette-a">${rosette}</div>
+      <div class="bp-rosette bp-rosette-b">${rosette}</div>
+      <div class="bp-seal">${seal}</div>
+      ${spark('16%', '10%', '1.1rem', 0)}${spark('44%', '5%', '.8rem', 1.2)}${spark('88%', '46%', '1.3rem', 2.1)}${spark('7%', '60%', '.9rem', 0.7)}${spark('60%', '94%', '1rem', 1.7)}
+    </div>
+    <div class="bp-glow" style="top:30%"></div>
+  </div>`;

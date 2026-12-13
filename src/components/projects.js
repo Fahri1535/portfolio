@@ -61,11 +61,11 @@ function folder(key, label, list, on) {
   </button>`;
 }
 
-function card(p, i) {
+function card(p, i, eager) {
   const t = typeOf(p);
   return `
   <article data-project data-type="${t}" class="proj-card flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:w-[22rem]">
-    <div data-spot class="spot border-b border-line bg-bg/60 px-5 py-6">${t === 'android' ? phone(p, 'w-[6.5rem]', i < 2) : browser(p, i < 2)}</div>
+    <div data-spot class="spot border-b border-line bg-bg/60 px-5 py-6">${t === 'android' ? phone(p, 'w-[6.5rem]', eager) : browser(p, eager)}</div>
     <div class="flex flex-1 flex-col p-5">
       <p class="font-mono text-xs text-accent">${p.no} <span class="text-muted">/ ${t === 'android' ? 'Android' : 'Web'}</span></p>
       <h3 class="mt-2 font-display text-2xl font-semibold tracking-tight">${p.title}</h3>
@@ -81,6 +81,21 @@ function card(p, i) {
 
 const arrow = (dir) => `<button type="button" data-rail-${dir} aria-label="${dir === 'prev' ? 'Proyek sebelumnya' : 'Proyek berikutnya'}" class="grid h-11 w-11 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-30"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${dir === 'prev' ? 'M15 18 9 12l6-6' : 'm9 18 6-6-6-6'}"/></svg></button>`;
 
+const SEP = ['border-t', 'border-line', 'pt-12'];
+
+const group = (key, title, note, list, cls) => `
+    <div data-group="${key}" class="mt-12 ${cls}">
+      <div class="flex items-end justify-between gap-4" data-reveal>
+        <div data-head-all>
+          <h3 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">${title} <span class="ml-1 font-mono text-base text-accent">${String(list.length).padStart(2, '0')}</span></h3>
+          <p class="mt-1 text-sm text-muted">${note}</p>
+        </div>
+        <p data-head-one class="text-sm text-muted" hidden>Geser untuk melihat proyek lain, atau buka detailnya.</p>
+        <div class="flex shrink-0 gap-2">${arrow('prev')}${arrow('next')}</div>
+      </div>
+      <div data-rail class="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4" data-reveal>${list.map((p, i) => card(p, projects.indexOf(p), i < 2)).join('')}</div>
+    </div>`;
+
 export function projectsSection() {
   const android = projects.filter((p) => typeOf(p) === 'android');
   const web = projects.filter((p) => typeOf(p) === 'web');
@@ -92,11 +107,10 @@ export function projectsSection() {
     <div class="grid grid-cols-3 gap-3 sm:gap-6" data-reveal>
       ${folder('all', 'Semua proyek', projects, true)}${folder('android', 'Aplikasi Android', android)}${folder('web', 'Aplikasi web', web)}
     </div>
-    <div class="mt-12 flex items-end justify-between gap-4" data-reveal>
-      <p class="text-sm text-muted">Geser untuk melihat proyek lain, atau buka detailnya.</p>
-      <div class="flex shrink-0 gap-2">${arrow('prev')}${arrow('next')}</div>
+    <div id="project-groups">
+      ${group('android', 'Aplikasi Mobile', 'Android native dan game 2D mobile', android, '')}
+      ${group('web', 'Aplikasi Web', 'Aplikasi web dan REST API', web, SEP.join(' '))}
     </div>
-    <div id="project-list" data-rail class="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4" data-reveal>${projects.map(card).join('')}</div>
     <dialog id="project-modal" data-lenis-prevent class="project-modal"></dialog>
     </div>
   </section>`;
@@ -210,35 +224,44 @@ function initModal() {
   }));
 }
 
-function initRail() {
-  const rail = document.querySelector('[data-rail]');
-  const prev = document.querySelector('[data-rail-prev]');
-  const next = document.querySelector('[data-rail-next]');
-  const step = () => (rail.querySelector('[data-project]:not([hidden])')?.offsetWidth || 300) + 20;
-  const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
-  prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
-  rail.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
-  sync();
-  return sync;
+function initRails() {
+  return [...document.querySelectorAll('[data-group]')].map((g) => {
+    const rail = g.querySelector('[data-rail]');
+    const prev = g.querySelector('[data-rail-prev]');
+    const next = g.querySelector('[data-rail-next]');
+    const step = () => (rail.querySelector('[data-project]')?.offsetWidth || 300) + 20;
+    const sync = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+    prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+    return sync;
+  });
 }
 
 export function initProjects() {
   const sec = document.getElementById('proyek');
   if (sec) new IntersectionObserver(([en]) => sec.classList.toggle('is-live', en.isIntersecting), { rootMargin: '80px' }).observe(sec);
-  document.querySelectorAll('#project-list [data-slider]').forEach(initSlider);
+  document.querySelectorAll('#project-groups [data-slider]').forEach(initSlider);
   initModal();
-  const sync = initRail();
-  const rail = document.querySelector('[data-rail]');
+  const syncs = initRails();
+  const groups = document.querySelectorAll('[data-group]');
   const btns = document.querySelectorAll('[data-filter]');
-  const items = document.querySelectorAll('[data-project]');
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b); });
-    const f = b.dataset.filter;
+    const f = b.dataset.filter, all = f === 'all';
     const shown = [];
-    items.forEach((el) => { const ok = f === 'all' || el.dataset.type === f; el.hidden = !ok; el.style.display = ok ? '' : 'none'; if (ok) shown.push(el); });
-    rail.scrollLeft = 0; sync();
+    groups.forEach((g) => {
+      const on = all || g.dataset.group === f;
+      g.hidden = !on; g.style.display = on ? '' : 'none';
+      g.querySelector('[data-head-all]').hidden = !all;
+      g.querySelector('[data-head-one]').hidden = all;
+      if (g.dataset.group === 'web') SEP.forEach((c) => g.classList.toggle(c, all));
+      g.querySelector('[data-rail]').scrollLeft = 0;
+      if (on) shown.push(...g.querySelectorAll('[data-project]'));
+    });
+    syncs.forEach((sync) => sync());
     gsap.fromTo(shown, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out', overwrite: true });
     ScrollTrigger.refresh();
   }));

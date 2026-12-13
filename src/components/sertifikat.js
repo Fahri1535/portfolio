@@ -1,6 +1,6 @@
 import { certificates } from '../data/content.js';
 import { sectionHead, icons } from './ui.js';
-import { arcsRightBg } from './decor.js';
+import { certBg } from './decor.js';
 
 // Bagian Sertifikat: kartu "kertas sertifikat" yang terangkat saat di-hover, klik untuk memperbesar (dialog) + tautan PDF asli.
 // Data ada di data/content.js (certificates). Tata letak: 2 kartu besar di baris pertama, 3 kartu di baris kedua.
@@ -18,7 +18,7 @@ const card = (c, i) => `
 export function certificatesSection() {
   return `
   <section id="sertifikat" class="relative isolate overflow-hidden">
-    ${arcsRightBg()}
+    ${certBg()}
     <div class="mx-auto max-w-6xl px-5 py-14 sm:py-16">
     ${sectionHead('Sertifikat', 'Seminar dan kegiatan yang saya ikuti')}
     <div data-stagger class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">${certificates.map(card).join('')}</div>
@@ -31,6 +31,8 @@ export function certificatesSection() {
 export function initCertificates() {
   const dlg = document.getElementById('cert-modal');
   if (!dlg) return;
+  const sec = document.getElementById('sertifikat');
+  if (sec) new IntersectionObserver(([en]) => sec.classList.toggle('is-live', en.isIntersecting), { rootMargin: '80px' }).observe(sec);
   let opener = null;
   const close = () => dlg.open && dlg.close();
   dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus(); });
