@@ -1,4 +1,4 @@
-import { profile } from '../data/content.js';
+import { profile, projects } from '../data/content.js';
 import { icons } from './ui.js';
 
 // Hero layar penuh: foto sebagai pemandangan, nama berada DI BELAKANG orangnya (lapisan: foto -> nama -> siluet orang -> fade ke background halaman).
@@ -56,6 +56,7 @@ const codeCol = (src, align) => `<div class="gate-code" style="text-align:${alig
 const hud = 'absolute font-mono text-[10px] uppercase tracking-[0.22em] text-white/60';
 
 export function hero() {
+  const demos = projects.filter((x) => x.demo);
   const base = import.meta.env.BASE_URL;
   const social = (href, label, icon) =>
     `<a href="${href}" target="_blank" rel="noopener" class="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/90 text-muted transition-colors hover:border-accent hover:text-accent" aria-label="${label}">${icon}</a>`;
@@ -124,6 +125,14 @@ export function hero() {
       </div>
     </button>
 
+    <!-- Demo web live -->
+    <div data-hero class="absolute right-5 top-24 z-20 hidden w-56 rounded-xl border border-line bg-surface/90 p-3 shadow-xl shadow-black/25 backdrop-blur lg:block">
+      <p class="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Demo web live</p>
+      <div class="mt-2 flex flex-col gap-1.5">
+        ${demos.map((d) => `<a href="${d.demo}" target="_blank" rel="noopener" class="group flex items-center justify-between rounded-lg border border-line px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"><span>${d.title}</span><span class="text-muted transition-colors group-hover:text-accent">${icons.arrow}</span></a>`).join('')}
+      </div>
+    </div>
+
     <!-- 5. Info bawah -->
     <div class="absolute inset-x-0 bottom-0">
       <div class="relative mx-auto max-w-5xl px-5 pb-8 text-center sm:pb-10">
@@ -144,6 +153,9 @@ export function hero() {
           ${social(profile.linkedin, 'LinkedIn', icons.linkedin)}
         </div>
         <p data-hero class="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-fg/75 sm:text-base lg:max-w-md">${profile.tagline}</p>
+        <div data-hero class="mt-4 flex flex-wrap justify-center gap-2 lg:hidden">
+          ${demos.map((d) => `<a href="${d.demo}" target="_blank" rel="noopener" class="hero-pill inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Demo ${d.title} ${icons.arrow}</a>`).join('')}
+        </div>
 
         <div data-hero class="mt-5 flex flex-wrap justify-center gap-2 lg:absolute lg:bottom-10 lg:right-5 lg:mt-0 lg:flex-col lg:items-end">
           <span class="hero-pill">${profile.city}</span>

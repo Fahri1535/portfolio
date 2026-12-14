@@ -73,6 +73,7 @@ function card(p, i, eager) {
       <div class="mt-4 flex flex-wrap gap-1.5">${p.stack.map((x) => `<span class="chip">${x}</span>`).join('')}</div>
       <div class="mt-auto flex flex-wrap gap-2 pt-6">
         <button type="button" data-open="${i}" class="btn btn-primary !py-2">Lihat detail</button>
+        ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-ghost !py-2">Demo ${icons.arrow}</a>` : ''}
         ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-ghost !py-2">${icons.github} GitHub</a>` : ''}
       </div>
     </div>
