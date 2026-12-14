@@ -72,7 +72,7 @@ export const projects = [
       `${B}images/klinik-3.jpg`,
     ],
     github: 'https://github.com/Fahri1535/klinik',
-    demo: '',
+    demo: 'https://klinik-8i2y.onrender.com',
   },
   {
     no: 'A-004',
@@ -90,7 +90,7 @@ export const projects = [
       `${B}images/absensi-3.jpg`,
     ],
     github: 'https://github.com/Fahri1535/Absensi-QR-Code',
-    demo: '',
+    demo: 'https://absensi-qr-code.onrender.com',
   },
   {
     no: 'A-005',
